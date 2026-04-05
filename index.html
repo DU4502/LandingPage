@@ -1,0 +1,1201 @@
+<!doctype html>
+<html class="dark" lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Bậc Thầy 1000cc</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700;900&family=Manrope:wght@400;600;800&family=Inter:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@400&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#ff8d8d",
+              "primary-dim": "#e90036",
+              tertiary: "#81ecff",
+              "tertiary-dim": "#00d4ec",
+              surface: "#0e0e0e",
+              "surface-container": "#1a1919",
+              "surface-container-high": "#201f1f",
+              "surface-container-lowest": "#000000",
+              "on-surface": "#ffffff",
+              "on-surface-variant": "#adaaaa",
+              "on-primary-fixed": "#000000",
+              "outline-variant": "#494847",
+            },
+            fontFamily: {
+              headline: ["Space Grotesk"],
+              body: ["Manrope"],
+              label: ["Inter"],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      * {
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+      .material-symbols-outlined {
+        font-variation-settings:
+          "FILL" 0,
+          "wght" 400,
+          "GRAD" 0,
+          "opsz" 24;
+      }
+      .glass {
+        background: linear-gradient(
+          135deg,
+          rgba(255, 255, 255, 0.09) 0%,
+          rgba(255, 255, 255, 0.03) 100%
+        );
+        backdrop-filter: saturate(180%) blur(20px);
+        -webkit-backdrop-filter: saturate(180%) blur(20px);
+        border: 0.5px solid rgba(255, 255, 255, 0.18);
+        box-shadow:
+          inset 0 1px 0 0 rgba(255, 255, 255, 0.1),
+          0 8px 32px 0 rgba(0, 0, 0, 0.37);
+      }
+      .glass-nav {
+        background: rgba(14, 14, 14, 0.72);
+        backdrop-filter: saturate(180%) blur(20px);
+        -webkit-backdrop-filter: saturate(180%) blur(20px);
+        border: 0.5px solid rgba(255, 255, 255, 0.12);
+        box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+      }
+      .smooth {
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      .scale-smooth {
+        transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+      .glow::before {
+        content: "";
+        position: absolute;
+        inset: -2px;
+        border-radius: inherit;
+        padding: 2px;
+        background: linear-gradient(
+          135deg,
+          rgba(255, 141, 141, 0.6),
+          rgba(233, 0, 54, 0.6)
+        );
+        -webkit-mask:
+          linear-gradient(#fff 0 0) content-box,
+          linear-gradient(#fff 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+        opacity: 0;
+        transition: opacity 0.4s ease;
+      }
+      .glow:hover::before {
+        opacity: 1;
+      }
+      .parallax {
+        transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      }
+      .gradient-text {
+        background: linear-gradient(
+          135deg,
+          #ff8d8d 0%,
+          #ff003c 50%,
+          #e90036 100%
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      .nav-link {
+        position: relative;
+        transition: color 0.3s ease;
+      }
+      .nav-link::after {
+        content: "";
+        position: absolute;
+        bottom: -2px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: #ff003c;
+        transition: width 0.3s ease;
+      }
+      .nav-link:hover::after {
+        width: 100%;
+      }
+      .card {
+        position: relative;
+        aspect-ratio: 3/4;
+      }
+      .card img {
+        transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      }
+      .card:hover img {
+        transform: scale(1.1);
+      }
+      #engine3d {
+        width: 100%;
+        height: 100%;
+        cursor: grab;
+      }
+      #engine3d:active {
+        cursor: grabbing;
+      }
+      .engine-label {
+        position: absolute;
+        background: linear-gradient(
+          135deg,
+          rgba(255, 141, 141, 0.95),
+          rgba(233, 0, 54, 0.95)
+        );
+        color: #000;
+        padding: 6px 16px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: bold;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        pointer-events: none;
+        opacity: 0;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        transform: translateY(10px);
+        box-shadow:
+          0 4px 20px rgba(255, 0, 60, 0.4),
+          inset 0 1px 0 rgba(255, 255, 255, 0.3);
+        backdrop-filter: blur(10px);
+      }
+      .engine-label.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .engine-label::before {
+        content: "";
+        position: absolute;
+        bottom: -6px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 0;
+        height: 0;
+        border-left: 6px solid transparent;
+        border-right: 6px solid transparent;
+        border-top: 6px solid rgba(233, 0, 54, 0.95);
+      }
+      .mobile-menu {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      .mobile-menu.open {
+        max-height: 500px;
+      }
+      .hamburger span {
+        display: block;
+        width: 24px;
+        height: 2px;
+        background: #fff;
+        margin: 5px 0;
+        transition: all 0.3s ease;
+      }
+      .hamburger.active span:nth-child(1) {
+        transform: rotate(45deg) translate(7px, 7px);
+      }
+      .hamburger.active span:nth-child(2) {
+        opacity: 0;
+      }
+      .hamburger.active span:nth-child(3) {
+        transform: rotate(-45deg) translate(7px, -7px);
+      }
+    </style>
+  </head>
+  <body
+    class="bg-surface text-on-surface font-body selection:bg-primary selection:text-on-primary-fixed"
+  >
+    <nav
+      class="fixed top-4 left-1/2 -translate-x-1/2 w-[95%] max-w-7xl glass-nav z-50 smooth rounded-full md:rounded-full"
+    >
+      <div class="px-6 md:px-8 py-4 flex justify-between items-center">
+        <a
+          href="index.html"
+          class="text-xl md:text-2xl font-black italic tracking-tighter hover:text-primary smooth"
+          >VELOCITY</a
+        >
+        <div class="hidden md:flex items-center gap-8">
+          <a
+            class="text-[#FF003C] border-b-2 border-[#FF003C] pb-1 font-headline font-bold uppercase text-sm"
+            href="index.html"
+            >Dòng Xe</a
+          >
+          <a
+            class="nav-link text-zinc-400 font-headline font-bold uppercase text-sm"
+            href="specs.html"
+            >Thông Số</a
+          >
+          <a
+            class="nav-link text-zinc-400 font-headline font-bold uppercase text-sm"
+            href="technology.html"
+            >Công Nghệ</a
+          >
+          <a
+            class="nav-link text-zinc-400 font-headline font-bold uppercase text-sm"
+            href="racing.html"
+            >Đua Xe</a
+          >
+         
+        </div>
+        <div class="flex items-center gap-4">
+          <button
+            class="hidden md:block bg-gradient-to-r from-primary-dim to-primary px-6 py-2 rounded-full font-label text-xs font-bold uppercase tracking-widest text-on-primary-fixed scale-smooth hover:scale-105 active:scale-95 shadow-lg hover:shadow-[0_0_20px_rgba(255,0,60,.4)]"
+          >
+            Tùy Chỉnh
+          </button>
+          <button
+            class="md:hidden hamburger p-2"
+            onclick="toggleMenu()"
+            aria-label="Menu"
+          >
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
+      <div class="mobile-menu md:hidden px-6 pb-6">
+        <div class="flex flex-col gap-4 pt-4 border-t border-white/10">
+          <a
+            class="text-white font-headline font-bold uppercase text-sm py-2"
+            href="index.html"
+            >Dòng Xe</a
+          >
+          <a
+            class="text-zinc-400 font-headline font-bold uppercase text-sm hover:text-white smooth py-2"
+            href="specs.html"
+            >Thông Số</a
+          >
+          <a
+            class="text-zinc-400 font-headline font-bold uppercase text-sm hover:text-white smooth py-2"
+            href="technology.html"
+            >Công Nghệ</a
+          >
+          <a
+            class="text-zinc-400 font-headline font-bold uppercase text-sm hover:text-white smooth py-2"
+            href="racing.html"
+            >Đua Xe</a
+          >
+          <a
+            class="text-zinc-400 font-headline font-bold uppercase text-sm hover:text-white smooth py-2"
+            href="store.html"
+            >Cửa Hàng</a
+          >
+          <button
+            class="bg-gradient-to-r from-primary-dim to-primary px-6 py-3 rounded-full font-label text-xs font-bold uppercase tracking-widest text-on-primary-fixed mt-2 shadow-lg"
+          >
+            Tùy Chỉnh
+          </button>
+        </div>
+      </div>
+    </nav>
+    <script>
+      function toggleMenu() {
+        const menu = document.querySelector(".mobile-menu");
+        const hamburger = document.querySelector(".hamburger");
+        menu.classList.toggle("open");
+        hamburger.classList.toggle("active");
+      }
+
+      // 3D Engine Model
+      let scene,
+        camera,
+        renderer,
+        engine,
+        composer,
+        isDragging = false,
+        previousMousePosition = { x: 0, y: 0 };
+
+      function init3DEngine() {
+        const canvas = document.getElementById("engine3d");
+        if (!canvas) return;
+        const container = canvas.parentElement;
+        scene = new THREE.Scene();
+        scene.background = new THREE.Color(0x0e0e0e);
+        scene.fog = new THREE.Fog(0x0e0e0e, 10, 50);
+
+        camera = new THREE.PerspectiveCamera(
+          50,
+          container.clientWidth / container.clientHeight,
+          0.1,
+          1000,
+        );
+        camera.position.set(4, 3, 6);
+        camera.lookAt(0, 0, 0);
+
+        renderer = new THREE.WebGLRenderer({
+          canvas,
+          antialias: true,
+          alpha: true,
+        });
+        renderer.setSize(container.clientWidth, container.clientHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.2;
+
+        // Advanced Lighting
+        const ambientLight = new THREE.AmbientLight(0x404040, 0.4);
+        scene.add(ambientLight);
+
+        const keyLight = new THREE.SpotLight(0xff8d8d, 1.5);
+        keyLight.position.set(5, 8, 5);
+        keyLight.castShadow = true;
+        keyLight.shadow.mapSize.width = 2048;
+        keyLight.shadow.mapSize.height = 2048;
+        keyLight.angle = Math.PI / 6;
+        keyLight.penumbra = 0.3;
+        scene.add(keyLight);
+
+        const fillLight = new THREE.SpotLight(0x81ecff, 0.8);
+        fillLight.position.set(-5, 5, -3);
+        fillLight.castShadow = true;
+        scene.add(fillLight);
+
+        const rimLight = new THREE.DirectionalLight(0xffffff, 0.6);
+        rimLight.position.set(0, 3, -5);
+        scene.add(rimLight);
+
+        const pointLight1 = new THREE.PointLight(0xff003c, 0.8, 10);
+        pointLight1.position.set(0, 0, 3);
+        scene.add(pointLight1);
+
+        // Create Engine Group
+        engine = new THREE.Group();
+
+        // Main Engine Block with details
+        const blockGeometry = new THREE.BoxGeometry(3.5, 2.8, 2.2);
+        const blockMaterial = new THREE.MeshStandardMaterial({
+          color: 0x1a1a1a,
+          metalness: 0.9,
+          roughness: 0.2,
+          envMapIntensity: 1,
+        });
+        const block = new THREE.Mesh(blockGeometry, blockMaterial);
+        block.castShadow = true;
+        block.receiveShadow = true;
+        engine.add(block);
+
+        // Cooling fins
+        for (let i = 0; i < 8; i++) {
+          const finGeometry = new THREE.BoxGeometry(3.6, 0.08, 2.3);
+          const finMaterial = new THREE.MeshStandardMaterial({
+            color: 0x2a2a2a,
+            metalness: 0.85,
+            roughness: 0.25,
+          });
+          const fin = new THREE.Mesh(finGeometry, finMaterial);
+          fin.position.y = 1.4 - i * 0.35;
+          fin.castShadow = true;
+          engine.add(fin);
+        }
+
+        // Cylinders with realistic details
+        for (let i = 0; i < 4; i++) {
+          const cylGroup = new THREE.Group();
+          // Cylinder body
+          const cylGeometry = new THREE.CylinderGeometry(0.42, 0.45, 2, 32);
+          const cylMaterial = new THREE.MeshStandardMaterial({
+            color: 0x3a3a3a,
+            metalness: 0.95,
+            roughness: 0.15,
+            envMapIntensity: 1.2,
+          });
+          const cylinder = new THREE.Mesh(cylGeometry, cylMaterial);
+          cylinder.castShadow = true;
+          cylinder.receiveShadow = true;
+          cylGroup.add(cylinder);
+
+          // Cylinder head
+          const headGeometry = new THREE.CylinderGeometry(0.48, 0.42, 0.3, 32);
+          const headMaterial = new THREE.MeshStandardMaterial({
+            color: 0xff003c,
+            metalness: 0.9,
+            roughness: 0.2,
+            emissive: 0xff003c,
+            emissiveIntensity: 0.1,
+          });
+          const head = new THREE.Mesh(headGeometry, headMaterial);
+          head.position.y = 1.15;
+          head.castShadow = true;
+          cylGroup.add(head);
+
+          // Spark plug
+          const plugGeometry = new THREE.CylinderGeometry(0.08, 0.08, 0.4, 16);
+          const plugMaterial = new THREE.MeshStandardMaterial({
+            color: 0xcccccc,
+            metalness: 1,
+            roughness: 0.1,
+          });
+          const plug = new THREE.Mesh(plugGeometry, plugMaterial);
+          plug.position.y = 1.5;
+          cylGroup.add(plug);
+
+          cylGroup.position.set(-1.35 + i * 0.9, 1.8, 0);
+          engine.add(cylGroup);
+
+          // Piston with rings
+          const pistonGroup = new THREE.Group();
+          const pistonGeometry = new THREE.CylinderGeometry(
+            0.38,
+            0.38,
+            0.8,
+            32,
+          );
+          const pistonMaterial = new THREE.MeshStandardMaterial({
+            color: 0xe0e0e0,
+            metalness: 1,
+            roughness: 0.05,
+            envMapIntensity: 1.5,
+          });
+          const piston = new THREE.Mesh(pistonGeometry, pistonMaterial);
+          piston.castShadow = true;
+          pistonGroup.add(piston);
+
+          // Piston rings
+          for (let j = 0; j < 3; j++) {
+            const ringGeometry = new THREE.TorusGeometry(0.39, 0.02, 16, 32);
+            const ringMaterial = new THREE.MeshStandardMaterial({
+              color: 0x808080,
+              metalness: 0.9,
+              roughness: 0.3,
+            });
+            const ring = new THREE.Mesh(ringGeometry, ringMaterial);
+            ring.rotation.x = Math.PI / 2;
+            ring.position.y = 0.2 - j * 0.15;
+            pistonGroup.add(ring);
+          }
+
+          pistonGroup.position.set(
+            -1.35 + i * 0.9,
+            1 + Math.sin(Date.now() * 0.001 + i) * 0.3,
+            0,
+          );
+          pistonGroup.userData.offset = i;
+          engine.add(pistonGroup);
+        }
+
+        // Crankshaft with counterweights
+        const crankGroup = new THREE.Group();
+        const crankGeometry = new THREE.CylinderGeometry(0.18, 0.18, 4, 32);
+        const crankMaterial = new THREE.MeshStandardMaterial({
+          color: 0xff8d8d,
+          metalness: 1,
+          roughness: 0.1,
+          emissive: 0xff003c,
+          emissiveIntensity: 0.3,
+        });
+        const crankshaft = new THREE.Mesh(crankGeometry, crankMaterial);
+        crankshaft.rotation.z = Math.PI / 2;
+        crankshaft.castShadow = true;
+        crankGroup.add(crankshaft);
+
+        // Counterweights
+        for (let i = 0; i < 4; i++) {
+          const weightGeometry = new THREE.BoxGeometry(0.3, 0.6, 0.4);
+          const weightMaterial = new THREE.MeshStandardMaterial({
+            color: 0xff6666,
+            metalness: 0.9,
+            roughness: 0.2,
+          });
+          const weight = new THREE.Mesh(weightGeometry, weightMaterial);
+          weight.position.x = -1.2 + i * 0.8;
+          weight.position.y = -0.3;
+          weight.castShadow = true;
+          crankGroup.add(weight);
+        }
+
+        crankGroup.position.set(0, -0.8, 0);
+        crankGroup.userData.isRotating = true;
+        engine.add(crankGroup);
+
+        // Valve Cover with logo
+        const coverGeometry = new THREE.BoxGeometry(3.8, 0.4, 2.4);
+        const coverMaterial = new THREE.MeshStandardMaterial({
+          color: 0xe90036,
+          metalness: 0.8,
+          roughness: 0.25,
+          emissive: 0xff003c,
+          emissiveIntensity: 0.15,
+        });
+        const cover = new THREE.Mesh(coverGeometry, coverMaterial);
+        cover.position.set(0, 3, 0);
+        cover.castShadow = true;
+        engine.add(cover);
+
+        // Logo on cover
+        const logoGeometry = new THREE.BoxGeometry(1.5, 0.05, 0.8);
+        const logoMaterial = new THREE.MeshStandardMaterial({
+          color: 0x000000,
+          metalness: 0.5,
+          roughness: 0.5,
+        });
+        const logo = new THREE.Mesh(logoGeometry, logoMaterial);
+        logo.position.set(0, 3.25, 0);
+        engine.add(logo);
+
+        // Oil pan
+        const panGeometry = new THREE.BoxGeometry(3.2, 0.6, 2);
+        const panMaterial = new THREE.MeshStandardMaterial({
+          color: 0x1a1a1a,
+          metalness: 0.85,
+          roughness: 0.3,
+        });
+        const pan = new THREE.Mesh(panGeometry, panMaterial);
+        pan.position.set(0, -1.7, 0);
+        pan.castShadow = true;
+        engine.add(pan);
+
+        // Exhaust ports
+        for (let i = 0; i < 4; i++) {
+          const exhaustGeometry = new THREE.CylinderGeometry(
+            0.15,
+            0.18,
+            0.5,
+            16,
+          );
+          const exhaustMaterial = new THREE.MeshStandardMaterial({
+            color: 0x4a4a4a,
+            metalness: 0.9,
+            roughness: 0.4,
+            emissive: 0xff6600,
+            emissiveIntensity: 0.1,
+          });
+          const exhaust = new THREE.Mesh(exhaustGeometry, exhaustMaterial);
+          exhaust.rotation.z = Math.PI / 2;
+          exhaust.position.set(-1.35 + i * 0.9, 1.8, 1.3);
+          engine.add(exhaust);
+        }
+
+        // Intake manifold
+        const intakeGeometry = new THREE.BoxGeometry(3.5, 0.8, 0.6);
+        const intakeMaterial = new THREE.MeshStandardMaterial({
+          color: 0x2a2a2a,
+          metalness: 0.85,
+          roughness: 0.3,
+        });
+        const intake = new THREE.Mesh(intakeGeometry, intakeMaterial);
+        intake.position.set(0, 2.2, -1.2);
+        intake.castShadow = true;
+        engine.add(intake);
+
+        scene.add(engine);
+        engine.rotation.y = Math.PI / 6;
+        engine.rotation.x = -Math.PI / 12;
+
+        // Particle effects
+        const particlesGeometry = new THREE.BufferGeometry();
+        const particlesCount = 100;
+        const positions = new Float32Array(particlesCount * 3);
+        for (let i = 0; i < particlesCount * 3; i++) {
+          positions[i] = (Math.random() - 0.5) * 20;
+        }
+        particlesGeometry.setAttribute(
+          "position",
+          new THREE.BufferAttribute(positions, 3),
+        );
+        const particlesMaterial = new THREE.PointsMaterial({
+          color: 0xff8d8d,
+          size: 0.05,
+          transparent: true,
+          opacity: 0.6,
+          blending: THREE.AdditiveBlending,
+        });
+        const particles = new THREE.Points(
+          particlesGeometry,
+          particlesMaterial,
+        );
+        scene.add(particles);
+
+        // Mouse interaction
+        canvas.addEventListener("mousedown", (e) => {
+          isDragging = true;
+          previousMousePosition = { x: e.clientX, y: e.clientY };
+        });
+        canvas.addEventListener("mousemove", (e) => {
+          if (isDragging) {
+            const deltaX = e.clientX - previousMousePosition.x;
+            const deltaY = e.clientY - previousMousePosition.y;
+            engine.rotation.y += deltaX * 0.005;
+            engine.rotation.x += deltaY * 0.005;
+            engine.rotation.x = Math.max(
+              -Math.PI / 3,
+              Math.min(Math.PI / 3, engine.rotation.x),
+            );
+            previousMousePosition = { x: e.clientX, y: e.clientY };
+          }
+          const rect = canvas.getBoundingClientRect();
+          const mouseX = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+          const mouseY = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+          pointLight1.position.x = mouseX * 5;
+          pointLight1.position.y = mouseY * 5;
+        });
+        canvas.addEventListener("mouseup", () => (isDragging = false));
+        canvas.addEventListener("mouseleave", () => (isDragging = false));
+        canvas.addEventListener(
+          "wheel",
+          (e) => {
+            e.preventDefault();
+            camera.position.z += e.deltaY * 0.01;
+            camera.position.z = Math.max(4, Math.min(12, camera.position.z));
+          },
+          { passive: false },
+        );
+
+        // Touch support
+        canvas.addEventListener("touchstart", (e) => {
+          if (e.touches.length === 1) {
+            isDragging = true;
+            previousMousePosition = {
+              x: e.touches[0].clientX,
+              y: e.touches[0].clientY,
+            };
+          }
+        });
+        canvas.addEventListener("touchmove", (e) => {
+          if (isDragging && e.touches.length === 1) {
+            const deltaX = e.touches[0].clientX - previousMousePosition.x;
+            const deltaY = e.touches[0].clientY - previousMousePosition.y;
+            engine.rotation.y += deltaX * 0.005;
+            engine.rotation.x += deltaY * 0.005;
+            previousMousePosition = {
+              x: e.touches[0].clientX,
+              y: e.touches[0].clientY,
+            };
+          }
+        });
+        canvas.addEventListener("touchend", () => (isDragging = false));
+
+        // Animation
+        let time = 0;
+        function animate() {
+          requestAnimationFrame(animate);
+          time += 0.01;
+          if (!isDragging) {
+            engine.rotation.y += 0.003;
+          }
+          // Animate pistons
+          engine.children.forEach((child) => {
+            if (child.userData.offset !== undefined) {
+              child.position.y =
+                1 +
+                Math.sin(time * 2 + (child.userData.offset * Math.PI) / 2) *
+                  0.3;
+            }
+            if (child.userData.isRotating) {
+              child.rotation.x += 0.05;
+            }
+          });
+          // Animate particles
+          particles.rotation.y += 0.001;
+          // Pulse lights
+          keyLight.intensity = 1.5 + Math.sin(time) * 0.2;
+          fillLight.intensity = 0.8 + Math.cos(time * 1.5) * 0.1;
+          renderer.render(scene, camera);
+        }
+        animate();
+
+        // Resize
+        window.addEventListener("resize", () => {
+          if (!canvas.parentElement) return;
+          camera.aspect =
+            canvas.parentElement.clientWidth /
+            canvas.parentElement.clientHeight;
+          camera.updateProjectionMatrix();
+          renderer.setSize(
+            canvas.parentElement.clientWidth,
+            canvas.parentElement.clientHeight,
+          );
+        });
+      }
+
+      // Initialize when DOM is ready
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", init3DEngine);
+      } else {
+        init3DEngine();
+      }
+    </script>
+    <main>
+      <section
+        class="relative min-h-screen flex items-center justify-center overflow-hidden bg-surface-container-lowest"
+      >
+        <div class="absolute inset-0 z-0">
+          <img
+            alt="BMW S1000RR"
+            class="w-full h-full object-cover opacity-60 grayscale hover:grayscale-0 transition-all duration-1000"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBo7lNn9ltUEmmXroezHt5lPVasr_mYl36DUsNd9JK_2aRkGGQK2nk6oaU66UiZPzvQYkReARP1gxF6Ws5-_0WqennVF_sQfQs4Kwwf0_dnZUSsW3HmF0vgx3YChwUnWtQyc6iUVFOetxEQ21wbLZeUh2F00ybr4cN5jwVQpnfvT-oX8zAFt3Mf0mOAg9yelSi9AWEhXGZJ8p9TRYC84cqewN2m7ryN57AV3-4crbpSqjjX1K5fDIrEwvHYSS149wr0QAzBcmuWZjg"
+          />
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-surface via-transparent to-transparent"
+          ></div>
+        </div>
+        <div class="relative z-10 container mx-auto px-6 text-center">
+          <div
+            class="inline-block mb-4 px-4 py-1 rounded-full border border-primary/30 bg-primary/10 backdrop-blur-md"
+          >
+            <span
+              class="font-label text-[10px] uppercase tracking-[0.3em] text-primary"
+              >Bậc Thầy Chuyển Động</span
+            >
+          </div>
+          <h1
+            class="font-headline text-7xl md:text-9xl font-black italic tracking-tighter mb-8 leading-[0.8]"
+          >
+            1000cc: ADRENALINE <br /><span class="gradient-text"
+              >THUẦN KHIẾT</span
+            >
+          </h1>
+          <div
+            class="flex flex-col md:flex-row items-center justify-center gap-6 mt-12"
+          >
+            <button
+              class="px-10 py-5 bg-primary-dim hover:bg-primary text-on-primary-fixed font-label font-bold uppercase tracking-widest rounded-sm smooth shadow-[0_0_30px_rgba(255,0,60,.3)] hover:shadow-[0_0_40px_rgba(255,0,60,.5)] scale-smooth hover:scale-105 active:scale-95"
+            >
+              Khám Phá Dòng Xe
+            </button>
+            <button
+              class="px-10 py-5 glass text-white font-label font-bold uppercase tracking-widest rounded-sm smooth hover:bg-white/10 glow relative"
+            >
+              Xem Video
+            </button>
+          </div>
+        </div>
+        <div
+          class="absolute bottom-12 left-12 hidden lg:grid grid-cols-1 gap-8 border-l border-white/10 pl-8"
+        >
+          <div>
+            <p
+              class="font-label text-[10px] uppercase tracking-widest text-on-surface-variant"
+            >
+              Tốc Độ Tối Đa
+            </p>
+            <p class="font-headline text-3xl font-bold italic">299+ KM/H</p>
+          </div>
+          <div>
+            <p
+              class="font-label text-[10px] uppercase tracking-widest text-on-surface-variant"
+            >
+              Công Suất Đỉnh
+            </p>
+            <p class="font-headline text-3xl font-bold italic">212 HP</p>
+          </div>
+        </div>
+      </section>
+      <section class="py-32 px-6 bg-surface">
+        <div class="container mx-auto">
+          <div
+            class="flex flex-col md:flex-row justify-between items-end mb-16 gap-4"
+          >
+            <div>
+              <h2
+                class="font-headline text-5xl font-black italic uppercase tracking-tighter"
+              >
+                BỘ SƯU TẬP
+              </h2>
+              <p class="text-on-surface-variant max-w-md mt-4">
+                Những biểu tượng superbike được chế tác tinh xảo. Chọn vũ khí
+                của bạn trên đường đua.
+              </p>
+            </div>
+            <div class="flex gap-4">
+              <button
+                class="p-4 rounded-full border border-white/10 hover:border-primary smooth"
+              >
+                <span class="material-symbols-outlined">arrow_back</span>
+              </button>
+              <button
+                class="p-4 rounded-full border border-white/10 hover:border-primary smooth"
+              >
+                <span class="material-symbols-outlined">arrow_forward</span>
+              </button>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div
+              class="group card glass rounded-lg overflow-hidden smooth glow relative"
+            >
+              <img
+                alt="Ducati V4"
+                class="absolute inset-0 w-full h-full object-cover grayscale group-hover:grayscale-0 parallax"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBm4yG9PoBb1uHTbsrk7vncIuTnIgwDQ2p_Xj_kg7qHhEN8IyF_6-mYALvXN4O07ira8_SJWXj9bMrx9ShrpdR__UyLK6p4EpajIDdHoCvUjHZSRdhlMVWRu-Le5pkABMhz3eJiiTS-XZ7LSBByJ5l5joVpO-BXRqCPeM7cT2GUbDGsW4Jhfuh6T2EL0-61L1EQopEnDiDSFSgCWjzCnzVNnP4evZfKxh4iNGa8jhoxMZAS4GQ2CiVyxn-guJ2KXmfTD1qlnv009yw"
+              />
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-80"
+              ></div>
+              <div class="absolute bottom-0 left-0 p-8 w-full">
+                <span
+                  class="font-label text-[10px] text-primary uppercase tracking-[0.3em] font-bold"
+                  >Nghệ Thuật Ý</span
+                >
+                <h3
+                  class="font-headline text-3xl font-black italic uppercase mt-2"
+                >
+                  Panigale V4
+                </h3>
+                <div
+                  class="flex items-center gap-4 mt-6 opacity-0 group-hover:opacity-100 smooth translate-y-4 group-hover:translate-y-0"
+                >
+                  <span
+                    class="font-label text-xs uppercase tracking-widest border-b border-primary pb-1 cursor-pointer hover:text-primary smooth"
+                    >Tùy Chỉnh</span
+                  >
+                  <span
+                    class="text-on-surface-variant font-label text-xs uppercase tracking-widest cursor-pointer hover:text-white smooth"
+                    >Thông Số</span
+                  >
+                </div>
+              </div>
+            </div>
+            <div
+              class="group card glass rounded-lg overflow-hidden smooth glow relative"
+            >
+              <img
+                alt="BMW S1000RR"
+                class="absolute inset-0 w-full h-full object-cover grayscale group-hover:grayscale-0 parallax"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCAvUQ6v-LfYWNRS5m-F-cZxue7WiOis8bKVIekDO6pLs3VBrFo_uLoftRwSmgcmRwz7qpkacFQ_PIeutZsdv4kPwmzzgwp4-8ARdZYMuAZD6oesJupfELjt6PYjZKjIreDpzdHakFrKAZYUSU2xFZ8qB6mKe-euHVvcD-EzB_00piuDmPPRLI3pyvjNXplr5iV7FQk5BM37sLhHONUBCT5kaTSiDTRZmYL7pIUdjFncO_6Z01-35AF9OCLMbfMnycLSOxDZCeK5wc"
+              />
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-80"
+              ></div>
+              <div class="absolute bottom-0 left-0 p-8 w-full">
+                <span
+                  class="font-label text-[10px] text-primary uppercase tracking-[0.3em] font-bold"
+                  >Dao Mổ Đức</span
+                >
+                <h3
+                  class="font-headline text-3xl font-black italic uppercase mt-2"
+                >
+                  S 1000 RR
+                </h3>
+                <div
+                  class="flex items-center gap-4 mt-6 opacity-0 group-hover:opacity-100 smooth translate-y-4 group-hover:translate-y-0"
+                >
+                  <span
+                    class="font-label text-xs uppercase tracking-widest border-b border-primary pb-1 cursor-pointer hover:text-primary smooth"
+                    >Tùy Chỉnh</span
+                  >
+                  <span
+                    class="text-on-surface-variant font-label text-xs uppercase tracking-widest cursor-pointer hover:text-white smooth"
+                    >Thông Số</span
+                  >
+                </div>
+              </div>
+            </div>
+            <div
+              class="group card glass rounded-lg overflow-hidden smooth glow relative"
+            >
+              <img
+                alt="Kawasaki ZX-10R"
+                class="absolute inset-0 w-full h-full object-cover grayscale group-hover:grayscale-0 parallax"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBDyFXdlvq0Cnzjrz2AQ7Ttzk_E21rWIusjbyeqUJ8dTYd3BhIATFTSqOJ_BsDWSHIijbgRIxZix0u3ofpNeiON5pNmPVEIbzD0_-V8LnwLGJ4D0Lfx2jF5meIl5pFT5nJcVKOAFLOIbVwBt9HP9q__x5FyGdLGSIG5ID6Mrho1wUvRcR_eqDePVj8n6oEOFcLa71SImfkftMvbpwSYCFMhStcuWZQojaPy1pkla-jmsKbPhkVCJAQDKPHlr2xYa3fcW0i48RMj80o"
+              />
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-80"
+              ></div>
+              <div class="absolute bottom-0 left-0 p-8 w-full">
+                <span
+                  class="font-label text-[10px] text-primary uppercase tracking-[0.3em] font-bold"
+                  >Cơn Thịnh Nộ Xanh</span
+                >
+                <h3
+                  class="font-headline text-3xl font-black italic uppercase mt-2"
+                >
+                  Ninja ZX-10R
+                </h3>
+                <div
+                  class="flex items-center gap-4 mt-6 opacity-0 group-hover:opacity-100 smooth translate-y-4 group-hover:translate-y-0"
+                >
+                  <span
+                    class="font-label text-xs uppercase tracking-widest border-b border-primary pb-1 cursor-pointer hover:text-primary smooth"
+                    >Tùy Chỉnh</span
+                  >
+                  <span
+                    class="text-on-surface-variant font-label text-xs uppercase tracking-widest cursor-pointer hover:text-white smooth"
+                    >Thông Số</span
+                  >
+                </div>
+              </div>
+            </div>
+            <div
+              class="group card glass rounded-lg overflow-hidden smooth glow relative"
+            >
+              <img
+                alt="Yamaha R1"
+                class="absolute inset-0 w-full h-full object-cover grayscale group-hover:grayscale-0 parallax"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBLrsS5c6OkLog9-u2KxNmm1JI_TZdRPTayOcsRyR978jB7mIJJRb7K-fSjTzodcOGZaGi4etn2_gOVmilv-Bdy2svBrLkfx_YmUxbFH22D6c-qE4fU-yx0Cakkq-QTwab5631l-M7qLmgDPkJXUzFGXwj8sX9oaFqJcoYhW7mPmflCqjS3_lWjUVZYGFKLs-QhXQvV8DFGWIPsmUUQ4dNra0UV0ccyoP-xEYoB9yIM-s6R95pWhI5UZLiDWkthZzP6zvB4k1Om1gQ"
+              />
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-80"
+              ></div>
+              <div class="absolute bottom-0 left-0 p-8 w-full">
+                <span
+                  class="font-label text-[10px] text-primary uppercase tracking-[0.3em] font-bold"
+                  >Bản Giao Hưởng CP4</span
+                >
+                <h3
+                  class="font-headline text-3xl font-black italic uppercase mt-2"
+                >
+                  YZF-R1
+                </h3>
+                <div
+                  class="flex items-center gap-4 mt-6 opacity-0 group-hover:opacity-100 smooth translate-y-4 group-hover:translate-y-0"
+                >
+                  <span
+                    class="font-label text-xs uppercase tracking-widest border-b border-primary pb-1 cursor-pointer hover:text-primary smooth"
+                    >Tùy Chỉnh</span
+                  >
+                  <span
+                    class="text-on-surface-variant font-label text-xs uppercase tracking-widest cursor-pointer hover:text-white smooth"
+                    >Thông Số</span
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="py-32 px-6 bg-surface-container">
+        <div class="container mx-auto">
+          <div class="mb-12 md:mb-16 text-center">
+            <h2
+              class="font-headline text-5xl md:text-6xl font-black italic uppercase tracking-tighter"
+            >
+              CÔNG NGHỆ HIỆU SUẤT
+            </h2>
+          </div>
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <div class="lg:col-span-4 flex flex-col gap-8">
+              <div
+                class="p-12 glass rounded-sm border-l-4 border-primary smooth hover:border-l-8"
+              >
+                <span
+                  class="material-symbols-outlined text-primary text-4xl mb-6"
+                  >dynamic_form</span
+                >
+                <h4 class="font-headline text-2xl font-bold italic mb-4">
+                  IMU 6 TRỤC
+                </h4>
+                <p class="text-on-surface-variant leading-relaxed">
+                  Đơn vị đo quán tính hàng không vũ trụ theo dõi góc nghiêng,
+                  lăn và xoay 100 lần/giây để kiểm soát lực kéo chính xác.
+                </p>
+              </div>
+              <div
+                class="p-12 bg-surface-container-high rounded-sm smooth hover:bg-[#262626]"
+              >
+                <h5
+                  class="font-label text-[10px] text-primary uppercase tracking-[0.4em] mb-4"
+                >
+                  Khí Động Học
+                </h5>
+                <h4 class="font-headline text-4xl font-black italic mb-6">
+                  LỰC ÉP 30KG
+                </h4>
+                <div
+                  class="h-1 w-full bg-outline-variant relative overflow-hidden rounded-full"
+                >
+                  <div
+                    class="absolute left-0 top-0 h-full w-3/4 bg-primary smooth"
+                  ></div>
+                </div>
+              </div>
+            </div>
+            <div class="lg:col-span-4 relative group">
+              <div
+                class="absolute -inset-4 bg-primary/20 blur-3xl opacity-0 group-hover:opacity-100 smooth"
+              ></div>
+              <div
+                class="relative z-10 rounded-sm border border-white/5 overflow-hidden bg-surface-container-high"
+                style="height: 600px"
+              >
+                <canvas id="engine3d"></canvas>
+                <div
+                  class="engine-label visible"
+                  id="label-cylinder"
+                  style="top: 15%; left: 20%"
+                >
+                  Xy-lanh 4 Thì
+                </div>
+                <div
+                  class="engine-label visible"
+                  id="label-piston"
+                  style="top: 45%; left: 70%"
+                >
+                  Piston Rèn Nhôm
+                </div>
+                <div
+                  class="engine-label visible"
+                  id="label-valve"
+                  style="top: 10%; left: 65%"
+                >
+                  Nắp Van Titan
+                </div>
+                <div
+                  class="engine-label visible"
+                  id="label-crankshaft"
+                  style="bottom: 25%; left: 35%"
+                >
+                  Trục Khuỷu Rèn
+                </div>
+              </div>
+              <div class="absolute bottom-8 left-8 right-8 z-20">
+                <div class="p-6 glass rounded-sm">
+                  <div class="flex items-center justify-between mb-2">
+                    <div>
+                      <p class="font-headline text-xl font-bold italic">
+                        PHÒNG ĐỘNG CƠ
+                      </p>
+                      <p
+                        class="font-label text-[10px] uppercase tracking-widest text-primary mt-1"
+                      >
+                        Van Titan &amp; Piston Rèn
+                      </p>
+                    </div>
+                    <div class="flex gap-2">
+                      <span
+                        class="material-symbols-outlined text-primary text-sm"
+                        >3d_rotation</span
+                      >
+                      <span
+                        class="material-symbols-outlined text-tertiary text-sm"
+                        >zoom_in</span
+                      >
+                    </div>
+                  </div>
+                  <p class="font-label text-xs text-on-surface-variant">
+                    Kéo để xoay • Cuộn để zoom • Pistons chuyển động thời gian
+                    thực
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="lg:col-span-4 grid grid-rows-2 gap-8">
+              <div
+                class="p-12 glass flex flex-col justify-between smooth hover:bg-white/5"
+              >
+                <div class="flex justify-between items-start">
+                  <h4 class="font-headline text-2xl font-bold italic">
+                    CHUYỂN SỐ PRO
+                  </h4>
+                  <span class="material-symbols-outlined text-tertiary"
+                    >bolt</span
+                  >
+                </div>
+                <p class="text-on-surface-variant mt-4">
+                  Chuyển số liền mạch lên xuống không cần côn, duy trì mô-men
+                  xoắn đỉnh qua mọi cấp số.
+                </p>
+              </div>
+              <div
+                class="p-12 glass border border-tertiary-dim/20 smooth hover:border-tertiary-dim/40"
+              >
+                <div class="flex justify-between items-start">
+                  <h4 class="font-headline text-2xl font-bold italic">
+                    KHUNG CARBON
+                  </h4>
+                  <span class="material-symbols-outlined text-white/40"
+                    >settings_suggest</span
+                  >
+                </div>
+                <p class="text-on-surface-variant mt-4">
+                  Độ uốn ngang tối ưu kết hợp độ cứng dọc cho phản hồi tối đa từ
+                  lốp trước ở góc nghiêng tối đa.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section
+        class="relative py-48 px-6 overflow-hidden bg-surface-container-lowest"
+      >
+        <div class="absolute inset-0 opacity-40">
+          <div
+            class="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-primary/20 via-transparent to-transparent"
+          ></div>
+        </div>
+        <div class="container mx-auto relative z-10 text-center">
+          <h2
+            class="font-headline text-5xl md:text-7xl lg:text-8xl font-black italic uppercase tracking-tighter mb-12 leading-tight"
+          >
+            TÙY CHỈNH <span class="gradient-text">QUÁI THÚ</span> CỦA BẠN
+          </h2>
+          <p
+            class="text-xl text-on-surface-variant max-w-2xl mx-auto mb-16 font-light leading-relaxed"
+          >
+            Từ bánh xe magiê đến hệ thống ống xả titan đầy đủ—xây dựng biểu hiện
+            tối thượng của tốc độ.
+          </p>
+          <div class="flex flex-wrap justify-center gap-6">
+            <button
+              class="group flex items-center gap-4 px-12 py-6 bg-primary-dim hover:bg-primary smooth rounded-sm scale-smooth hover:scale-105 active:scale-95 shadow-[0_0_30px_rgba(255,0,60,.3)] hover:shadow-[0_0_40px_rgba(255,0,60,.5)]"
+            >
+              <span
+                class="font-label font-black uppercase tracking-widest text-on-primary-fixed"
+                >Bắt Đầu Tùy Chỉnh</span
+              >
+              <span
+                class="material-symbols-outlined text-on-primary-fixed group-hover:translate-x-2 smooth"
+                >arrow_forward</span
+              >
+            </button>
+            <button
+              class="px-12 py-6 glass text-white font-label font-bold uppercase tracking-widest smooth hover:bg-white/10 rounded-sm border border-white/10 glow relative"
+            >
+              Tìm Đại Lý
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer
+      class="w-full py-12 px-8 border-t border-zinc-800/20 bg-surface flex flex-col md:flex-row justify-between items-center gap-6"
+    >
+      <div class="flex flex-col gap-2">
+        <div class="text-lg font-black">LIQUID VELOCITY</div>
+        <p class="font-body text-sm tracking-wide text-zinc-500 uppercase">
+          © 2024 LIQUID VELOCITY MOTORSPORTS. CHẾ TẠO CHO ADRENALINE.
+        </p>
+      </div>
+      <div class="flex gap-8">
+        <a
+          class="font-body text-sm tracking-wide text-zinc-500 hover:text-[#FF003C] smooth"
+          href="#"
+          >Chính Sách Bảo Mật</a
+        >
+        <a
+          class="font-body text-sm tracking-wide text-zinc-500 hover:text-[#FF003C] smooth"
+          href="#"
+          >Điều Khoản Dịch Vụ</a
+        >
+        <a
+          class="font-body text-sm tracking-wide text-zinc-500 hover:text-[#FF003C] smooth"
+          href="#"
+          >Cài Đặt Cookie</a
+        >
+        <a
+          class="font-body text-sm tracking-wide text-zinc-500 hover:text-[#FF003C] smooth"
+          href="#"
+          >Báo Chí Toàn Cầu</a
+        >
+      </div>
+    </footer>
+  </body>
+</html>

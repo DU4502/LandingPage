@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html class="dark" lang="vi">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Di Sản Đua Xe | LIQUID VELOCITY</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700;900&family=Manrope:wght@400;600;800&family=Inter:wght@600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@400&display=swap" rel="stylesheet"/>
+<script>
+tailwind.config={darkMode:"class",theme:{extend:{colors:{"primary":"#ff8d8d","primary-dim":"#e90036","tertiary":"#81ecff","tertiary-dim":"#00d4ec","surface":"#0e0e0e","surface-container":"#1a1919","surface-container-high":"#201f1f","surface-container-lowest":"#000000","on-surface":"#ffffff","on-surface-variant":"#adaaaa","on-primary-fixed":"#000000","outline-variant":"#494847"},fontFamily:{headline:["Space Grotesk"],body:["Manrope"],label:["Inter"]}}}}
+</script>
+<style>
+*{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+.material-symbols-outlined{font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24}
+.glass{background:linear-gradient(135deg,rgba(255,255,255,.09) 0%,rgba(255,255,255,.03) 100%);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border:.5px solid rgba(255,255,255,.18);box-shadow:inset 0 1px 0 0 rgba(255,255,255,.1),0 8px 32px 0 rgba(0,0,0,.37)}
+.glass-nav{background:rgba(14,14,14,.72);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border:.5px solid rgba(255,255,255,.12);box-shadow:0 4px 30px rgba(0,0,0,.5)}
+.smooth{transition:all .4s cubic-bezier(.4,0,.2,1)}
+.scale-smooth{transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+.nav-link{position:relative;transition:color .3s ease}
+.nav-link::after{content:'';position:absolute;bottom:-2px;left:0;width:0;height:2px;background:#FF003C;transition:width .3s ease}
+.nav-link:hover::after{width:100%}
+.mobile-menu{max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(.4,0,.2,1)}
+.mobile-menu.open{max-height:500px}
+.hamburger span{display:block;width:24px;height:2px;background:#fff;margin:5px 0;transition:all .3s ease}
+.hamburger.active span:nth-child(1){transform:rotate(45deg) translate(7px,7px)}
+.hamburger.active span:nth-child(2){opacity:0}
+.hamburger.active span:nth-child(3){transform:rotate(-45deg) translate(7px,-7px)}
+.gradient-text{background:linear-gradient(135deg,#ff8d8d 0%,#ff003c 50%,#e90036 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.racing-stripe{position:relative;overflow:hidden}
+.racing-stripe::before{content:'';position:absolute;top:0;left:-100%;width:200%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,0,60,.3),transparent);animation:stripe 3s infinite}
+@keyframes stripe{to{left:100%}}
+.trophy-glow{box-shadow:0 0 40px rgba(255,141,141,.4),inset 0 0 20px rgba(255,141,141,.2)}
+.trophy-glow:hover{box-shadow:0 0 60px rgba(255,141,141,.6),inset 0 0 30px rgba(255,141,141,.3)}
+.speed-blur{position:relative}
+.speed-blur::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent 0%,rgba(255,0,60,.1) 50%,transparent 100%);opacity:0;transition:opacity .5s ease}
+.speed-blur:hover::after{opacity:1}
+.pulse-ring{animation:pulse 2s cubic-bezier(.4,0,.6,1) infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+</style>
+</head>
+<body class="bg-surface text-on-surface font-body selection:bg-primary selection:text-on-primary-fixed">
+<nav class="fixed top-4 left-1/2 -translate-x-1/2 w-[95%] max-w-7xl glass-nav z-50 smooth rounded-full md:rounded-full">
+<div class="px-6 md:px-8 py-4 flex justify-between items-center">
+<a href="index.html" class="text-xl md:text-2xl font-black italic tracking-tighter hover:text-primary smooth">VELOCITY</a>
+<div class="hidden md:flex items-center gap-8">
+<a class="nav-link text-zinc-400 font-headline font-bold uppercase text-sm" href="index.html">Dòng Xe</a>
+<a class="nav-link text-zinc-400 font-headline font-bold uppercase text-sm" href="specs.html">Thông Số</a>
+<a class="nav-link text-zinc-400 font-headline font-bold uppercase text-sm" href="technology.html">Công Nghệ</a>
+<a class="text-[#FF003C] border-b-2 border-[#FF003C] pb-1 font-headline font-bold uppercase text-sm" href="racing.html">Đua Xe</a>
+
+</div>
+<div class="flex items-center gap-4">
+<button class="hidden md:block bg-gradient-to-r from-primary-dim to-primary px-6 py-2 rounded-full font-label text-xs font-bold uppercase tracking-widest text-on-primary-fixed scale-smooth hover:scale-105 active:scale-95 shadow-lg hover:shadow-[0_0_20px_rgba(255,0,60,.4)]">Tùy Chỉnh</button>
+<button class="md:hidden hamburger p-2" onclick="toggleMenu()" aria-label="Menu">
+<span></span>
+<span></span>
+<span></span>
+</button>
+</div>
+</div>
+<div class="mobile-menu md:hidden px-6 pb-6">
+<div class="flex flex-col gap-4 pt-4 border-t border-white/10">
+<a class="text-zinc-400 font-headline font-bold uppercase text-sm hover:text-white smooth py-2" href="index.html">Dòng Xe</a>
+<a class="text-zinc-400 font-headline font-bold uppercase text-sm hover:text-white smooth py-2" href="specs.html">Thông Số</a>
+<a class="text-zinc-400 font-headline font-bold uppercase text-sm hover:text-white smooth py-2" href="technology.html">Công Nghệ</a>
+<a class="text-white font-headline font-bold uppercase text-sm py-2" href="racing.html">Đua Xe</a>
+<a class="text-zinc-400 font-headline font-bold uppercase text-sm hover:text-white smooth py-2" href="store.html">Cửa Hàng</a>
+<button class="bg-gradient-to-r from-primary-dim to-primary px-6 py-3 rounded-full font-label text-xs font-bold uppercase tracking-widest text-on-primary-fixed mt-2 shadow-lg">Tùy Chỉnh</button>
+</div>
+</div>
+</nav>
+<main class="pt-32">
+<section class="relative min-h-screen flex items-center justify-center overflow-hidden bg-surface-container-lowest">
+<div class="absolute inset-0 z-0">
+<img alt="Racing Track" class="w-full h-full object-cover opacity-40" src="https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?w=1920&q=80"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface via-surface/50 to-transparent"></div>
+<div class="absolute inset-0 bg-gradient-to-r from-primary/10 via-transparent to-tertiary/10"></div>
+</div>
+<div class="relative z-10 container mx-auto px-6 text-center">
+<div class="inline-block mb-6 px-4 py-1 rounded-full border border-primary/30 bg-primary/10 backdrop-blur-md racing-stripe">
+<span class="font-label text-[10px] uppercase tracking-[0.3em] text-primary">DNA Vô Địch</span>
+</div>
+<h1 class="font-headline text-6xl md:text-9xl font-black italic tracking-tighter mb-8 leading-[0.85]">
+SINH RA TỪ <br/><span class="gradient-text">ĐƯỜNG ĐUA</span>
+</h1>
+<p class="text-xl md:text-2xl text-on-surface-variant max-w-3xl mx-auto leading-relaxed mb-12">Hàng thập kỷ di sản đua xe. Vô số chiến thắng. Công nghệ được chứng minh ở 300+ km/h.</p>
+<div class="flex flex-wrap justify-center gap-4 mb-12">
+<div class="glass px-6 py-3 rounded-full">
+<span class="font-headline text-2xl font-black text-primary">127</span>
+<span class="font-label text-xs uppercase tracking-widest text-on-surface-variant ml-2">Chiến Thắng</span>
+</div>
+<div class="glass px-6 py-3 rounded-full">
+<span class="font-headline text-2xl font-black text-tertiary">23</span>
+<span class="font-label text-xs uppercase tracking-widest text-on-surface-variant ml-2">Chức Vô Địch</span>
+</div>
+<div class="glass px-6 py-3 rounded-full">
+<span class="font-headline text-2xl font-black text-primary">8</span>
+<span class="font-label text-xs uppercase tracking-widest text-on-surface-variant ml-2">Kỷ Lục Thế Giới</span>
+</div>
+</div>
+<button class="px-10 py-5 bg-primary-dim hover:bg-primary text-on-primary-fixed font-label font-bold uppercase tracking-widest rounded-sm smooth shadow-[0_0_30px_rgba(255,0,60,.3)] hover:shadow-[0_0_40px_rgba(255,0,60,.5)] scale-smooth hover:scale-105 active:scale-95">Xem Lịch Đua</button>
+</div>
+</section>
+<section class="py-32 px-6 bg-surface">
+<div class="container mx-auto">
+<div class="text-center mb-20">
+<h2 class="font-headline text-5xl md:text-7xl font-black italic uppercase tracking-tighter mb-6">CHƯƠNG TRÌNH <span class="text-primary">ĐUA</span></h2>
+<p class="text-xl text-on-surface-variant max-w-2xl mx-auto">Từ MotoGP đến World Superbike, chúng tôi thi đấu ở cấp độ cao nhất.</p>
+</div>
+<div class="grid lg:grid-cols-3 gap-8">
+<div class="glass rounded-lg overflow-hidden smooth hover:bg-white/5 group speed-blur">
+<div class="relative h-64 overflow-hidden">
+<img alt="MotoGP" class="w-full h-full object-cover grayscale group-hover:grayscale-0 smooth group-hover:scale-110" src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
+<div class="absolute top-4 right-4 px-4 py-2 bg-primary/90 backdrop-blur-md rounded-full">
+<span class="font-label text-xs font-bold uppercase tracking-widest">Hạng Cao Nhất</span>
+</div>
+</div>
+<div class="p-8">
+<h3 class="font-headline text-3xl font-black italic mb-4 group-hover:text-primary smooth">MotoGP</h3>
+<p class="text-on-surface-variant leading-relaxed mb-6">Đỉnh cao đua xe mô tô. Nguyên mẫu 300+ km/h đẩy ranh giới công nghệ và khả năng con người.</p>
+<div class="grid grid-cols-2 gap-4 mb-6">
+<div>
+<p class="font-label text-xs uppercase tracking-widest text-on-surface-variant mb-1">Chức Vô Địch</p>
+<p class="font-headline text-2xl font-bold text-primary">8</p>
+</div>
+<div>
+<p class="font-label text-xs uppercase tracking-widest text-on-surface-variant mb-1">Chiến Thắng</p>
+<p class="font-headline text-2xl font-bold text-primary">47</p>
+</div>
+</div>
+<button class="w-full py-3 border border-primary/30 rounded-sm font-label text-xs font-bold uppercase tracking-widest hover:bg-primary/10 smooth">Xem Đội</button>
+</div>
+</div>
+<div class="glass rounded-lg overflow-hidden smooth hover:bg-white/5 group speed-blur">
+<div class="relative h-64 overflow-hidden">
+<img alt="World Superbike" class="w-full h-full object-cover grayscale group-hover:grayscale-0 smooth group-hover:scale-110" src="https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?w=800&q=80"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
+<div class="absolute top-4 right-4 px-4 py-2 bg-tertiary/90 backdrop-blur-md rounded-full">
+<span class="font-label text-xs font-bold uppercase tracking-widest text-black">Dựa Trên Sản Xuất</span>
+</div>
+</div>
+<div class="p-8">
+<h3 class="font-headline text-3xl font-black italic mb-4 group-hover:text-tertiary smooth">WORLD SUPERBIKE</h3>
+<p class="text-on-surface-variant leading-relaxed mb-6">Đua xe dựa trên sản xuất nơi xe đường phố chứng minh sức mạnh.</p>
+<div class="grid grid-cols-2 gap-4 mb-6">
+<div>
+<p class="font-label text-xs uppercase tracking-widest text-on-surface-variant mb-1">Chức Vô Địch</p>
+<p class="font-headline text-2xl font-bold text-tertiary">12</p>
+</div>
+<div>
+<p class="font-label text-xs uppercase tracking-widest text-on-surface-variant mb-1">Chiến Thắng</p>
+<p class="font-headline text-2xl font-bold text-tertiary">63</p>
+</div>
+</div>
+<button class="w-full py-3 border border-tertiary/30 rounded-sm font-label text-xs font-bold uppercase tracking-widest hover:bg-tertiary/10 smooth">Xem Đội</button>
+</div>
+</div>
+<div class="glass rounded-lg overflow-hidden smooth hover:bg-white/5 group speed-blur">
+<div class="relative h-64 overflow-hidden">
+<img alt="Endurance Racing" class="w-full h-full object-cover grayscale group-hover:grayscale-0 smooth group-hover:scale-110" src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
+<div class="absolute top-4 right-4 px-4 py-2 bg-primary/90 backdrop-blur-md rounded-full">
+<span class="font-label text-xs font-bold uppercase tracking-widest">24 Giờ</span>
+</div>
+</div>
+<div class="p-8">
+<h3 class="font-headline text-3xl font-black italic mb-4 group-hover:text-primary smooth">ENDURANCE</h3>
+<p class="text-on-surface-variant leading-relaxed mb-6">Thử nghiệm tối thượng về độ tin cậy và tốc độ.</p>
+<div class="grid grid-cols-2 gap-4 mb-6">
+<div>
+<p class="font-label text-xs uppercase tracking-widest text-on-surface-variant mb-1">Chức Vô Địch</p>
+<p class="font-headline text-2xl font-bold text-primary">3</p>
+</div>
+<div>
+<p class="font-label text-xs uppercase tracking-widest text-on-surface-variant mb-1">Chiến Thắng</p>
+<p class="font-headline text-2xl font-bold text-primary">17</p>
+</div>
+</div>
+<button class="w-full py-3 border border-primary/30 rounded-sm font-label text-xs font-bold uppercase tracking-widest hover:bg-primary/10 smooth">Xem Đội</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="relative py-32 px-6 overflow-hidden bg-surface-container">
+<div class="absolute inset-0 opacity-20">
+<div class="absolute top-1/4 left-0 w-96 h-96 bg-primary/30 blur-[120px] rounded-full pulse-ring"></div>
+<div class="absolute bottom-1/4 right-0 w-96 h-96 bg-tertiary/30 blur-[120px] rounded-full pulse-ring" style="animation-delay:.5s"></div>
+</div>
+<div class="container mx-auto relative z-10">
+<div class="text-center mb-20">
+<h2 class="font-headline text-5xl md:text-7xl font-black italic uppercase tracking-tighter mb-6">TỦ <span class="gradient-text">CÚP</span></h2>
+<p class="text-xl text-on-surface-variant max-w-2xl mx-auto">Di sản được xây dựng trên chiến thắng.</p>
+</div>
+<div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+<div class="glass trophy-glow rounded-lg p-8 text-center smooth">
+<span class="material-symbols-outlined text-primary text-6xl mb-4">emoji_events</span>
+<p class="font-headline text-5xl font-black text-primary mb-2">23</p>
+<p class="font-label text-xs uppercase tracking-widest text-on-surface-variant">Chức Vô Địch Thế Giới</p>
+</div>
+<div class="glass trophy-glow rounded-lg p-8 text-center smooth">
+<span class="material-symbols-outlined text-tertiary text-6xl mb-4">military_tech</span>
+<p class="font-headline text-5xl font-black text-tertiary mb-2">127</p>
+<p class="font-label text-xs uppercase tracking-widest text-on-surface-variant">Chiến Thắng Grand Prix</p>
+</div>
+<div class="glass trophy-glow rounded-lg p-8 text-center smooth">
+<span class="material-symbols-outlined text-primary text-6xl mb-4">workspace_premium</span>
+<p class="font-headline text-5xl font-black text-primary mb-2">341</p>
+<p class="font-label text-xs uppercase tracking-widest text-on-surface-variant">Lên Bục Podium</p>
+</div>
+<div class="glass trophy-glow rounded-lg p-8 text-center smooth">
+<span class="material-symbols-outlined text-tertiary text-6xl mb-4">speed</span>
+<p class="font-headline text-5xl font-black text-tertiary mb-2">8</p>
+<p class="font-label text-xs uppercase tracking-widest text-on-surface-variant">Kỷ Lục Thế Giới</p>
+</div>
+</div>
+<div class="mt-16 glass rounded-lg p-12">
+<div class="grid lg:grid-cols-2 gap-12 items-center">
+<div>
+<div class="inline-block mb-6 px-4 py-1 rounded-full border border-primary/30 bg-primary/10">
+<span class="font-label text-[10px] uppercase tracking-[0.3em] text-primary">Chiến Thắng Mới Nhất</span>
+</div>
+<h3 class="font-headline text-4xl md:text-5xl font-black italic mb-6">CHỨC VÔ ĐỊCH WORLD SUPERBIKE 2024</h3>
+<p class="text-xl text-on-surface-variant leading-relaxed mb-8">Mùa giải thống trị với 15 chiến thắng từ 24 cuộc đua.</p>
+<div class="grid grid-cols-3 gap-6">
+<div>
+<p class="font-label text-xs uppercase tracking-widest text-on-surface-variant mb-2">Thắng</p>
+<p class="font-headline text-3xl font-black text-primary">15</p>
+</div>
+<div>
+<p class="font-label text-xs uppercase tracking-widest text-on-surface-variant mb-2">Podium</p>
+<p class="font-headline text-3xl font-black text-tertiary">21</p>
+</div>
+<div>
+<p class="font-label text-xs uppercase tracking-widest text-on-surface-variant mb-2">Điểm</p>
+<p class="font-headline text-3xl font-black text-primary">487</p>
+</div>
+</div>
+</div>
+<div class="relative group">
+<div class="absolute -inset-4 bg-primary/20 blur-3xl opacity-0 group-hover:opacity-100 smooth"></div>
+<img alt="Championship Trophy" class="w-full h-auto rounded-lg relative grayscale group-hover:grayscale-0 smooth" src="https://images.unsplash.com/photo-1566577739112-5180d4bf9390?w=800&q=80"/>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="py-32 px-6 bg-surface">
+<div class="container mx-auto">
+<div class="text-center mb-20">
+<h2 class="font-headline text-5xl md:text-7xl font-black italic uppercase tracking-tighter mb-6">TAY ĐUA <span class="text-primary">HUYỀN THOẠI</span></h2>
+<p class="text-xl text-on-surface-variant max-w-2xl mx-auto">Nhà vô địch đẩy cỗ máy đến giới hạn tuyệt đối.</p>
+</div>
+<div class="grid md:grid-cols-3 gap-8">
+<div class="glass rounded-lg overflow-hidden smooth hover:bg-white/5 group">
+<div class="relative h-80 overflow-hidden">
+<img alt="Rider 1" class="w-full h-full object-cover grayscale group-hover:grayscale-0 smooth group-hover:scale-110" src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
+<div class="absolute bottom-0 left-0 right-0 p-6">
+<div class="flex items-end justify-between">
+<div>
+<p class="font-headline text-3xl font-black italic mb-1">MARCO ROSSI</p>
+<p class="font-label text-xs uppercase tracking-widest text-primary">5x World Champion</p>
+</div>
+<div class="text-right">
+<p class="font-headline text-5xl font-black text-primary">#46</p>
+</div>
+</div>
+</div>
+</div>
+<div class="p-6">
+<div class="grid grid-cols-3 gap-4 text-center">
+<div>
+<p class="font-headline text-2xl font-bold text-primary">87</p>
+<p class="font-label text-[10px] uppercase tracking-widest text-on-surface-variant">Wins</p>
+</div>
+<div>
+<p class="font-headline text-2xl font-bold text-tertiary">156</p>
+<p class="font-label text-[10px] uppercase tracking-widest text-on-surface-variant">Podiums</p>
+</div>
+<div>
+<p class="font-headline text-2xl font-bold text-primary">5</p>
+<p class="font-label text-[10px] uppercase tracking-widest text-on-surface-variant">Danh Hiệu</p>
+</div>
+</div>
+</div>
+</div>
+<div class="glass rounded-lg overflow-hidden smooth hover:bg-white/5 group">
+<div class="relative h-80 overflow-hidden">
+<img alt="Rider 2" class="w-full h-full object-cover grayscale group-hover:grayscale-0 smooth group-hover:scale-110" src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
+<div class="absolute bottom-0 left-0 right-0 p-6">
+<div class="flex items-end justify-between">
+<div>
+<p class="font-headline text-3xl font-black italic mb-1">ALEX HUNTER</p>
+<p class="font-label text-xs uppercase tracking-widest text-tertiary">3x World Champion</p>
+</div>
+<div class="text-right">
+<p class="font-headline text-5xl font-black text-tertiary">#93</p>
+</div>
+</div>
+</div>
+</div>
+<div class="p-6">
+<div class="grid grid-cols-3 gap-4 text-center">
+<div>
+<p class="font-headline text-2xl font-bold text-primary">52</p>
+<p class="font-label text-[10px] uppercase tracking-widest text-on-surface-variant">Wins</p>
+</div>
+<div>
+<p class="font-headline text-2xl font-bold text-tertiary">98</p>
+<p class="font-label text-[10px] uppercase tracking-widest text-on-surface-variant">Podiums</p>
+</div>
+<div>
+<p class="font-headline text-2xl font-bold text-primary">3</p>
+<p class="font-label text-[10px] uppercase tracking-widest text-on-surface-variant">Danh Hiệu</p>
+</div>
+</div>
+</div>
+</div>
+<div class="glass rounded-lg overflow-hidden smooth hover:bg-white/5 group">
+<div class="relative h-80 overflow-hidden">
+<img alt="Rider 3" class="w-full h-full object-cover grayscale group-hover:grayscale-0 smooth group-hover:scale-110" src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
+<div class="absolute bottom-0 left-0 right-0 p-6">
+<div class="flex items-end justify-between">
+<div>
+<p class="font-headline text-3xl font-black italic mb-1">YUKI TANAKA</p>
+<p class="font-label text-xs uppercase tracking-widest text-primary">Current Rider</p>
+</div>
+<div class="text-right">
+<p class="font-headline text-5xl font-black text-primary">#21</p>
+</div>
+</div>
+</div>
+</div>
+<div class="p-6">
+<div class="grid grid-cols-3 gap-4 text-center">
+<div>
+<p class="font-headline text-2xl font-bold text-primary">23</p>
+<p class="font-label text-[10px] uppercase tracking-widest text-on-surface-variant">Wins</p>
+</div>
+<div>
+<p class="font-headline text-2xl font-bold text-tertiary">47</p>
+<p class="font-label text-[10px] uppercase tracking-widest text-on-surface-variant">Podiums</p>
+</div>
+<div>
+<p class="font-headline text-2xl font-bold text-primary">1</p>
+<p class="font-label text-[10px] uppercase tracking-widest text-on-surface-variant">Danh Hiệu</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="relative py-32 px-6 overflow-hidden bg-surface-container-lowest">
+<div class="absolute inset-0">
+<div class="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-primary/20 via-transparent to-transparent"></div>
+</div>
+<div class="container mx-auto relative z-10">
+<div class="text-center mb-16">
+<h2 class="font-headline text-5xl md:text-7xl font-black italic uppercase tracking-tighter mb-6">TỪ ĐUA ĐẾN <span class="gradient-text">ĐƯỜNG PHỐ</span></h2>
+<p class="text-xl text-on-surface-variant max-w-3xl mx-auto leading-relaxed">Mọi đổi mới được thử nghiệm trên đường đua đều đến với xe đường phố của bạn.</p>
+</div>
+<div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+<div class="glass p-8 rounded-lg smooth hover:bg-white/5 text-center">
+<div class="w-16 h-16 mx-auto mb-4 bg-primary/10 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-4xl">engineering</span>
+</div>
+<h3 class="font-headline text-xl font-bold italic mb-3">KHÍ ĐỘNG HỌC</h3>
+<p class="text-sm text-on-surface-variant leading-relaxed">Winglet designs tested at 350km/h now provide stability on your daily ride.</p>
+</div>
+<div class="glass p-8 rounded-lg smooth hover:bg-white/5 text-center">
+<div class="w-16 h-16 mx-auto mb-4 bg-tertiary/10 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary text-4xl">settings_suggest</span>
+</div>
+<h3 class="font-headline text-xl font-bold italic mb-3">ĐIỆN TỬ</h3>
+<p class="text-sm text-on-surface-variant leading-relaxed">Traction control algorithms refined through thousands of race laps.</p>
+</div>
+<div class="glass p-8 rounded-lg smooth hover:bg-white/5 text-center">
+<div class="w-16 h-16 mx-auto mb-4 bg-primary/10 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-4xl">build</span>
+</div>
+<h3 class="font-headline text-xl font-bold italic mb-3">VẬT LIỆU</h3>
+<p class="text-sm text-on-surface-variant leading-relaxed">Carbon fiber techniques proven in the most demanding conditions.</p>
+</div>
+<div class="glass p-8 rounded-lg smooth hover:bg-white/5 text-center">
+<div class="w-16 h-16 mx-auto mb-4 bg-tertiary/10 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary text-4xl">speed</span>
+</div>
+<h3 class="font-headline text-xl font-bold italic mb-3">HỆ THỐNG TREO</h3>
+<p class="text-sm text-on-surface-variant leading-relaxed">Setup knowledge from world-class circuits applied to street geometry.</p>
+</div>
+</div>
+<div class="mt-16 text-center">
+<div class="glass inline-block px-8 py-6 rounded-lg">
+<p class="font-label text-xs uppercase tracking-widest text-on-surface-variant mb-2">Tỷ Lệ Chuyển Giao Công Nghệ</p>
+<p class="font-headline text-6xl font-black gradient-text mb-2">18 THÁNG</p>
+<p class="text-sm text-on-surface-variant">Từ đổi mới trường đua đến xe sản xuất</p>
+</div>
+</div>
+</div>
+</section>
+<section class="relative py-32 px-6 overflow-hidden bg-surface">
+<div class="container mx-auto relative z-10 text-center">
+<h2 class="font-headline text-5xl md:text-8xl font-black italic uppercase tracking-tighter mb-12">THAM GIA <span class="gradient-text">DI SẢN</span></h2>
+<p class="text-xl text-on-surface-variant max-w-2xl mx-auto mb-16 leading-relaxed">Trải nghiệm cảm giác di sản đua xe. Ngày đua, trường đua và sự kiện độc quyền.</p>
+<div class="flex flex-wrap justify-center gap-6">
+<button class="group flex items-center gap-4 px-12 py-6 bg-primary-dim hover:bg-primary smooth rounded-sm scale-smooth hover:scale-105 active:scale-95 shadow-[0_0_30px_rgba(255,0,60,.3)] hover:shadow-[0_0_40px_rgba(255,0,60,.5)]">
+<span class="font-label font-black uppercase tracking-widest text-on-primary-fixed">Lịch Ngày Đua</span>
+<span class="material-symbols-outlined text-on-primary-fixed group-hover:translate-x-2 smooth">arrow_forward</span>
+</button>
+<button class="px-12 py-6 glass text-white font-label font-bold uppercase tracking-widest smooth hover:bg-white/10 rounded-sm border border-white/10">Trường Đua</button>
+</div>
+</div>
+</section>
+</main>
+<footer class="w-full py-12 px-8 border-t border-zinc-800/20 bg-surface flex flex-col md:flex-row justify-between items-center gap-6">
+<div class="flex flex-col gap-2">
+<div class="text-lg font-black">LIQUID VELOCITY</div>
+<p class="font-body text-sm tracking-wide text-zinc-500 uppercase">© 2024 LIQUID VELOCITY MOTORSPORTS. CHẾ TẠO CHO ADRENALINE.</p>
+</div>
+<div class="flex gap-8">
+<a class="font-body text-sm tracking-wide text-zinc-500 hover:text-[#FF003C] smooth" href="#">Chính Sách Bảo Mật</a>
+<a class="font-body text-sm tracking-wide text-zinc-500 hover:text-[#FF003C] smooth" href="#">Điều Khoản Dịch Vụ</a>
+<a class="font-body text-sm tracking-wide text-zinc-500 hover:text-[#FF003C] smooth" href="#">Cài Đặt Cookie</a>
+<a class="font-body text-sm tracking-wide text-zinc-500 hover:text-[#FF003C] smooth" href="#">Báo Chí Toàn Cầu</a>
+</div>
+</footer>
+<script>
+function toggleMenu(){const menu=document.querySelector('.mobile-menu');const hamburger=document.querySelector('.hamburger');menu.classList.toggle('open');hamburger.classList.toggle('active')}
+</script>
+</body>
+</html>

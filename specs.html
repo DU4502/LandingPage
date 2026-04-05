@@ -1,0 +1,1118 @@
+<!doctype html>
+<html class="dark" lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Thông Số Kỹ Thuật | LIQUID VELOCITY</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700;900&family=Manrope:wght@400;600;800&family=Inter:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@400&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#ff8d8d",
+              "primary-dim": "#e90036",
+              tertiary: "#81ecff",
+              "tertiary-dim": "#00d4ec",
+              surface: "#0e0e0e",
+              "surface-container": "#1a1919",
+              "surface-container-high": "#201f1f",
+              "surface-container-lowest": "#000000",
+              "on-surface": "#ffffff",
+              "on-surface-variant": "#adaaaa",
+              "on-primary-fixed": "#000000",
+              "outline-variant": "#494847",
+            },
+            fontFamily: {
+              headline: ["Space Grotesk"],
+              body: ["Manrope"],
+              label: ["Inter"],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      * {
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+      .material-symbols-outlined {
+        font-variation-settings:
+          "FILL" 0,
+          "wght" 400,
+          "GRAD" 0,
+          "opsz" 24;
+      }
+      .glass {
+        background: linear-gradient(
+          135deg,
+          rgba(255, 255, 255, 0.09) 0%,
+          rgba(255, 255, 255, 0.03) 100%
+        );
+        backdrop-filter: saturate(180%) blur(20px);
+        -webkit-backdrop-filter: saturate(180%) blur(20px);
+        border: 0.5px solid rgba(255, 255, 255, 0.18);
+        box-shadow:
+          inset 0 1px 0 0 rgba(255, 255, 255, 0.1),
+          0 8px 32px 0 rgba(0, 0, 0, 0.37);
+      }
+      .glass-nav {
+        background: rgba(14, 14, 14, 0.72);
+        backdrop-filter: saturate(180%) blur(20px);
+        -webkit-backdrop-filter: saturate(180%) blur(20px);
+        border: 0.5px solid rgba(255, 255, 255, 0.12);
+        box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+      }
+      .smooth {
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      .scale-smooth {
+        transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+      .nav-link {
+        position: relative;
+        transition: color 0.3s ease;
+      }
+      .nav-link::after {
+        content: "";
+        position: absolute;
+        bottom: -2px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: #ff003c;
+        transition: width 0.3s ease;
+      }
+      .nav-link:hover::after {
+        width: 100%;
+      }
+      .mobile-menu {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      .mobile-menu.open {
+        max-height: 500px;
+      }
+      .hamburger span {
+        display: block;
+        width: 24px;
+        height: 2px;
+        background: #fff;
+        margin: 5px 0;
+        transition: all 0.3s ease;
+      }
+      .hamburger.active span:nth-child(1) {
+        transform: rotate(45deg) translate(7px, 7px);
+      }
+      .hamburger.active span:nth-child(2) {
+        opacity: 0;
+      }
+      .hamburger.active span:nth-child(3) {
+        transform: rotate(-45deg) translate(7px, -7px);
+      }
+      .tab-btn {
+        position: relative;
+        padding: 1rem 2rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+      .tab-btn.active {
+        color: #ff8d8d;
+      }
+      .tab-btn.active::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: #ff8d8d;
+      }
+      .tab-content {
+        display: none;
+        animation: fadeIn 0.5s ease;
+      }
+      .tab-content.active {
+        display: block;
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .spec-row {
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        transition: background 0.3s ease;
+      }
+      .spec-row:hover {
+        background: rgba(255, 255, 255, 0.02);
+      }
+    </style>
+  </head>
+  <body
+    class="bg-surface text-on-surface font-body selection:bg-primary selection:text-on-primary-fixed"
+  >
+    <nav
+      class="fixed top-4 left-1/2 -translate-x-1/2 w-[95%] max-w-7xl glass-nav z-50 smooth rounded-full md:rounded-full"
+    >
+      <div class="px-6 md:px-8 py-4 flex justify-between items-center">
+        <a
+          href="index.html"
+          class="text-xl md:text-2xl font-black italic tracking-tighter hover:text-primary smooth"
+          >VELOCITY</a
+        >
+        <div class="hidden md:flex items-center gap-8">
+          <a
+            class="nav-link text-zinc-400 font-headline font-bold uppercase text-sm"
+            href="index.html"
+            >Dòng Xe</a
+          >
+          <a
+            class="text-[#FF003C] border-b-2 border-[#FF003C] pb-1 font-headline font-bold uppercase text-sm"
+            href="specs.html"
+            >Thông Số</a
+          >
+          <a
+            class="nav-link text-zinc-400 font-headline font-bold uppercase text-sm"
+            href="technology.html"
+            >Công Nghệ</a
+          >
+          <a
+            class="nav-link text-zinc-400 font-headline font-bold uppercase text-sm"
+            href="racing.html"
+            >Đua Xe</a
+          >
+        </div>
+        <div class="flex items-center gap-4">
+          <button
+            class="hidden md:block bg-gradient-to-r from-primary-dim to-primary px-6 py-2 rounded-full font-label text-xs font-bold uppercase tracking-widest text-on-primary-fixed scale-smooth hover:scale-105 active:scale-95 shadow-lg hover:shadow-[0_0_20px_rgba(255,0,60,.4)]"
+          >
+            Tùy Chỉnh
+          </button>
+          <button
+            class="md:hidden hamburger p-2"
+            onclick="toggleMenu()"
+            aria-label="Menu"
+          >
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
+      <div class="mobile-menu md:hidden px-6 pb-6">
+        <div class="flex flex-col gap-4 pt-4 border-t border-white/10">
+          <a
+            class="text-zinc-400 font-headline font-bold uppercase text-sm hover:text-white smooth py-2"
+            href="index.html"
+            >Dòng Xe</a
+          >
+          <a
+            class="text-white font-headline font-bold uppercase text-sm py-2"
+            href="specs.html"
+            >Thông Số</a
+          >
+          <a
+            class="text-zinc-400 font-headline font-bold uppercase text-sm hover:text-white smooth py-2"
+            href="technology.html"
+            >Công Nghệ</a
+          >
+          <a
+            class="text-zinc-400 font-headline font-bold uppercase text-sm hover:text-white smooth py-2"
+            href="racing.html"
+            >Đua Xe</a
+          >
+          <a
+            class="text-zinc-400 font-headline font-bold uppercase text-sm hover:text-white smooth py-2"
+            href="store.html"
+            >Cửa Hàng</a
+          >
+          <button
+            class="bg-gradient-to-r from-primary-dim to-primary px-6 py-3 rounded-full font-label text-xs font-bold uppercase tracking-widest text-on-primary-fixed mt-2 shadow-lg"
+          >
+            Tùy Chỉnh
+          </button>
+        </div>
+      </div>
+    </nav>
+    <main class="pt-32">
+      <section
+        class="relative py-20 px-6 overflow-hidden bg-surface-container-lowest"
+      >
+        <div class="absolute inset-0 opacity-20">
+          <div
+            class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-primary/30 via-transparent to-transparent"
+          ></div>
+        </div>
+        <div class="container mx-auto relative z-10">
+          <div
+            class="inline-block mb-6 px-4 py-1 rounded-full border border-primary/30 bg-primary/10 backdrop-blur-md"
+          >
+            <span
+              class="font-label text-[10px] uppercase tracking-[0.3em] text-primary"
+              >Dữ Liệu Kỹ Thuật</span
+            >
+          </div>
+          <h1
+            class="font-headline text-6xl md:text-8xl font-black italic tracking-tighter mb-6 leading-[0.9]"
+          >
+            THÔNG SỐ <br /><span class="text-primary">KỸ THUẬT</span>
+          </h1>
+          <p class="text-xl text-on-surface-variant max-w-3xl leading-relaxed">
+            Kỹ thuật chính xác gặp hiệu suất thô. Mọi thông số được tối ưu cho
+            trải nghiệm lái tối thượng.
+          </p>
+        </div>
+      </section>
+      <section class="py-16 px-6 bg-surface">
+        <div class="container mx-auto">
+          <div class="glass rounded-lg overflow-hidden">
+            <div class="flex border-b border-white/10 overflow-x-auto">
+              <button
+                class="tab-btn active font-headline font-bold uppercase text-sm whitespace-nowrap"
+                onclick="switchTab(0)"
+              >
+                BMW S1000RR
+              </button>
+              <button
+                class="tab-btn font-headline font-bold uppercase text-sm text-zinc-400 whitespace-nowrap"
+                onclick="switchTab(1)"
+              >
+                Ducati V4
+              </button>
+              <button
+                class="tab-btn font-headline font-bold uppercase text-sm text-zinc-400 whitespace-nowrap"
+                onclick="switchTab(2)"
+              >
+                Kawasaki ZX-10R
+              </button>
+              <button
+                class="tab-btn font-headline font-bold uppercase text-sm text-zinc-400 whitespace-nowrap"
+                onclick="switchTab(3)"
+              >
+                Yamaha R1
+              </button>
+            </div>
+            <div class="tab-content active p-8 md:p-12">
+              <div class="grid md:grid-cols-2 gap-12">
+                <div>
+                  <h3
+                    class="font-headline text-3xl font-black italic mb-8 text-primary"
+                  >
+                    ĐỘNG CƠ
+                  </h3>
+                  <div class="space-y-4">
+                    <div class="spec-row py-4">
+                      <p
+                        class="font-label text-xs uppercase tracking-widest text-on-surface-variant mb-1"
+                      >
+                        Loại
+                      </p>
+                      <p class="font-headline text-xl font-bold">
+                        4-Cylinder Inline
+                      </p>
+                    </div>
+                    <div class="spec-row py-4">
+                      <p
+                        class="font-label text-xs uppercase tracking-widest text-on-surface-variant mb-1"
+                      >
+                        Dung Tích
+                      </p>
+                      <p class="font-headline text-xl font-bold">999cc</p>
+                    </div>
+                    <div class="spec-row py-4">
+                      <p
+                        class="font-label text-xs uppercase tracking-widest text-on-surface-variant mb-1"
+                      >
+                        Công Suất Tối Đa
+                      </p>
+                      <p class="font-headline text-xl font-bold">
+                        212 HP @ 13,500 RPM
+                      </p>
+                    </div>
+                    <div class="spec-row py-4">
+                      <p
+                        class="font-label text-xs uppercase tracking-widest text-on-surface-variant mb-1"
+                      >
+                        Mô-men Xoắn Tối Đa
+                      </p>
+                      <p class="font-headline text-xl font-bold">
+                        113 Nm @ 11,000 RPM
+                      </p>
+                    </div>
+                    <div class="spec-row py-4">
+                      <p
+                        class="font-label text-xs uppercase tracking-widest text-on-surface-variant mb-1"
+                      >
+                        Tỷ Số Nén
+                      </p>
+                      <p class="font-headline text-xl font-bold">13.3:1</p>
+                    </div>
+                  </div>
+                </div>
+                <div>
+                  <h3
+                    class="font-headline text-3xl font-black italic mb-8 text-primary"
+                  >
+                    KHUNG XE &amp; KÍCH THƯỚC
+                  </h3>
+                  <div class="space-y-4">
+                    <div class="spec-row py-4">
+                      <p
+                        class="font-label text-xs uppercase tracking-widest text-on-surface-variant mb-1"
+                      >
+                        Loại Khung
+                      </p>
+                      <p class="font-headline text-xl font-bold">
+                        Aluminum Bridge
+                      </p>
+                    </div>
+                    <div class="spec-row py-4">
+                      <p
+                        class="font-label text-xs uppercase tracking-widest text-on-surface-variant mb-1"
+                      >
+                        Chiều Dài Cơ Sở
+                      </p>
+                      <p class="font-headline text-xl font-bold">1,457 mm</p>
+                    </div>
+                    <div class="spec-row py-4">
+                      <p
+                        class="font-label text-xs uppercase tracking-widest text-on-surface-variant mb-1"
+                      >
+                        Độ Cao Yên
+                      </p>
+                      <p class="font-headline text-xl font-bold">824 mm</p>
+                    </div>
+                    <div class="spec-row py-4">
+                      <p
+                        class="font-label text-xs uppercase tracking-widest text-on-surface-variant mb-1"
+                      >
+                        Trọng Lượng Khô
+                      </p>
+                      <p class="font-headline text-xl font-bold">197 kg</p>
+                    </div>
+                    <div class="spec-row py-4">
+                      <p
+                        class="font-label text-xs uppercase tracking-widest text-on-surface-variant mb-1"
+                      >
+                        Dung Tích Nhiên Liệu
+                      </p>
+                      <p class="font-headline text-xl font-bold">16.5 L</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div
+                class="grid md:grid-cols-3 gap-8 mt-12 pt-12 border-t border-white/10"
+              >
+                <div class="glass p-8 rounded-lg">
+                  <span
+                    class="material-symbols-outlined text-primary text-4xl mb-4"
+                    >speed</span
+                  >
+                  <h4 class="font-headline text-2xl font-bold italic mb-2">
+                    Tốc Độ Tối Đa
+                  </h4>
+                  <p class="font-headline text-4xl font-black text-primary">
+                    299+ KM/H
+                  </p>
+                </div>
+                <div class="glass p-8 rounded-lg">
+                  <span
+                    class="material-symbols-outlined text-tertiary text-4xl mb-4"
+                    >timer</span
+                  >
+                  <h4 class="font-headline text-2xl font-bold italic mb-2">
+                    0-100 KM/H
+                  </h4>
+                  <p class="font-headline text-4xl font-black text-tertiary">
+                    2.9 SEC
+                  </p>
+                </div>
+                <div class="glass p-8 rounded-lg">
+                  <span
+                    class="material-symbols-outlined text-primary text-4xl mb-4"
+                    >bolt</span
+                  >
+                  <h4 class="font-headline text-2xl font-bold italic mb-2">
+                    Công Suất/Trọng Lượng
+                  </h4>
+                  <p class="font-headline text-4xl font-black text-primary">
+                    1.08 HP/KG
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="tab-content p-8 md:p-12">
+              <div class="grid md:grid-cols-2 gap-12">
+                <div>
+                  <h3
+                    class="font-headline text-3xl font-black italic mb-8 text-primary"
+                  >
+                    ĐỘNG CƠ
+                  </h3>
+                  <div class="space-y-4">
+                    <div class="spec-row py-4">
+                      <p
+                        class="font-label text-xs uppercase tracking-widest text-on-surface-variant mb-1"
+                      >
+                        Loại
+                      </p>
+                      <p class="font-headline text-xl font-bold">90° V4</p>
+                    </div>
+                    <div class="spec-row py-4">
+                      <p
+                        class="font-label text-xs uppercase tracking-widest text-on-surface-variant mb-1"
+                      >
+                        Dung Tích
+                      </p>
+                      <p class="font-headline text-xl font-bold">1,103cc</p>
+                    </div>
+                    <div class="spec-row py-4">
+                      <p
+                        class="font-label text-xs uppercase tracking-widest text-on-surface-variant mb-1"
+                      >
+                        Công Suất Tối Đa
+                      </p>
+                      <p class="font-headline text-xl font-bold">
+                        215 HP @ 13,000 RPM
+                      </p>
+                    </div>
+                    <div class="spec-row py-4">
+                      <p
+                        class="font-label text-xs uppercase tracking-widest text-on-surface-variant mb-1"
+                      >
+                        Mô-men Xoắn Tối Đa
+                      </p>
+                      <p class="font-headline text-xl font-bold">
+                        124 Nm @ 9,500 RPM
+                      </p>
+                    </div>
+                    <div class="spec-row py-4">
+                      <p
+                        class="font-label text-xs uppercase tracking-widest text-on-surface-variant mb-1"
+                      >
+                        Tỷ Số Nén
+                      </p>
+                      <p class="font-headline text-xl font-bold">14.0:1</p>
+                    </div>
+                  </div>
+                </div>
+                <div>
+                  <h3
+                    class="font-headline text-3xl font-black italic mb-8 text-primary"
+                  >
+                    KHUNG XE &amp; KÍCH THƯỚC
+                  </h3>
+                  <div class="space-y-4">
+                    <div class="spec-row py-4">
+                      <p
+                        class="font-label text-xs uppercase tracking-widest text-on-surface-variant mb-1"
+                      >
+                        Loại Khung
+                      </p>
+                      <p class="font-headline text-xl font-bold">
+                        Monocoque Aluminum
+                      </p>
+                    </div>
+                    <div class="spec-row py-4">
+                      <p
+                        class="font-label text-xs uppercase tracking-widest text-on-surface-variant mb-1"
+                      >
+                        Chiều Dài Cơ Sở
+                      </p>
+                      <p class="font-headline text-xl font-bold">1,469 mm</p>
+                    </div>
+                    <div class="spec-row py-4">
+                      <p
+                        class="font-label text-xs uppercase tracking-widest text-on-surface-variant mb-1"
+                      >
+                        Độ Cao Yên
+                      </p>
+                      <p class="font-headline text-xl font-bold">830 mm</p>
+                    </div>
+                    <div class="spec-row py-4">
+                      <p
+                        class="font-label text-xs uppercase tracking-widest text-on-surface-variant mb-1"
+                      >
+                        Trọng Lượng Khô
+                      </p>
+                      <p class="font-headline text-xl font-bold">195 kg</p>
+                    </div>
+                    <div class="spec-row py-4">
+                      <p
+                        class="font-label text-xs uppercase tracking-widest text-on-surface-variant mb-1"
+                      >
+                        Dung Tích Nhiên Liệu
+                      </p>
+                      <p class="font-headline text-xl font-bold">16.0 L</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div
+                class="grid md:grid-cols-3 gap-8 mt-12 pt-12 border-t border-white/10"
+              >
+                <div class="glass p-8 rounded-lg">
+                  <span
+                    class="material-symbols-outlined text-primary text-4xl mb-4"
+                    >speed</span
+                  >
+                  <h4 class="font-headline text-2xl font-bold italic mb-2">
+                    Tốc Độ Tối Đa
+                  </h4>
+                  <p class="font-headline text-4xl font-black text-primary">
+                    305+ KM/H
+                  </p>
+                </div>
+                <div class="glass p-8 rounded-lg">
+                  <span
+                    class="material-symbols-outlined text-tertiary text-4xl mb-4"
+                    >timer</span
+                  >
+                  <h4 class="font-headline text-2xl font-bold italic mb-2">
+                    0-100 KM/H
+                  </h4>
+                  <p class="font-headline text-4xl font-black text-tertiary">
+                    2.8 SEC
+                  </p>
+                </div>
+                <div class="glass p-8 rounded-lg">
+                  <span
+                    class="material-symbols-outlined text-primary text-4xl mb-4"
+                    >bolt</span
+                  >
+                  <h4 class="font-headline text-2xl font-bold italic mb-2">
+                    Công Suất/Trọng Lượng
+                  </h4>
+                  <p class="font-headline text-4xl font-black text-primary">
+                    1.10 HP/KG
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="tab-content p-8 md:p-12">
+              <div class="grid md:grid-cols-2 gap-12">
+                <div>
+                  <h3
+                    class="font-headline text-3xl font-black italic mb-8 text-primary"
+                  >
+                    ĐỘNG CƠ
+                  </h3>
+                  <div class="space-y-4">
+                    <div class="spec-row py-4">
+                      <p
+                        class="font-label text-xs uppercase tracking-widest text-on-surface-variant mb-1"
+                      >
+                        Loại
+                      </p>
+                      <p class="font-headline text-xl font-bold">
+                        4-Cylinder Inline
+                      </p>
+                    </div>
+                    <div class="spec-row py-4">
+                      <p
+                        class="font-label text-xs uppercase tracking-widest text-on-surface-variant mb-1"
+                      >
+                        Dung Tích
+                      </p>
+                      <p class="font-headline text-xl font-bold">998cc</p>
+                    </div>
+                    <div class="spec-row py-4">
+                      <p
+                        class="font-label text-xs uppercase tracking-widest text-on-surface-variant mb-1"
+                      >
+                        Công Suất Tối Đa
+                      </p>
+                      <p class="font-headline text-xl font-bold">
+                        203 HP @ 13,200 RPM
+                      </p>
+                    </div>
+                    <div class="spec-row py-4">
+                      <p
+                        class="font-label text-xs uppercase tracking-widest text-on-surface-variant mb-1"
+                      >
+                        Mô-men Xoắn Tối Đa
+                      </p>
+                      <p class="font-headline text-xl font-bold">
+                        115 Nm @ 11,400 RPM
+                      </p>
+                    </div>
+                    <div class="spec-row py-4">
+                      <p
+                        class="font-label text-xs uppercase tracking-widest text-on-surface-variant mb-1"
+                      >
+                        Tỷ Số Nén
+                      </p>
+                      <p class="font-headline text-xl font-bold">13.0:1</p>
+                    </div>
+                  </div>
+                </div>
+                <div>
+                  <h3
+                    class="font-headline text-3xl font-black italic mb-8 text-primary"
+                  >
+                    KHUNG XE &amp; KÍCH THƯỚC
+                  </h3>
+                  <div class="space-y-4">
+                    <div class="spec-row py-4">
+                      <p
+                        class="font-label text-xs uppercase tracking-widest text-on-surface-variant mb-1"
+                      >
+                        Loại Khung
+                      </p>
+                      <p class="font-headline text-xl font-bold">
+                        Aluminum Perimeter
+                      </p>
+                    </div>
+                    <div class="spec-row py-4">
+                      <p
+                        class="font-label text-xs uppercase tracking-widest text-on-surface-variant mb-1"
+                      >
+                        Chiều Dài Cơ Sở
+                      </p>
+                      <p class="font-headline text-xl font-bold">1,450 mm</p>
+                    </div>
+                    <div class="spec-row py-4">
+                      <p
+                        class="font-label text-xs uppercase tracking-widest text-on-surface-variant mb-1"
+                      >
+                        Độ Cao Yên
+                      </p>
+                      <p class="font-headline text-xl font-bold">835 mm</p>
+                    </div>
+                    <div class="spec-row py-4">
+                      <p
+                        class="font-label text-xs uppercase tracking-widest text-on-surface-variant mb-1"
+                      >
+                        Trọng Lượng Khô
+                      </p>
+                      <p class="font-headline text-xl font-bold">206 kg</p>
+                    </div>
+                    <div class="spec-row py-4">
+                      <p
+                        class="font-label text-xs uppercase tracking-widest text-on-surface-variant mb-1"
+                      >
+                        Dung Tích Nhiên Liệu
+                      </p>
+                      <p class="font-headline text-xl font-bold">17.0 L</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div
+                class="grid md:grid-cols-3 gap-8 mt-12 pt-12 border-t border-white/10"
+              >
+                <div class="glass p-8 rounded-lg">
+                  <span
+                    class="material-symbols-outlined text-primary text-4xl mb-4"
+                    >speed</span
+                  >
+                  <h4 class="font-headline text-2xl font-bold italic mb-2">
+                    Tốc Độ Tối Đa
+                  </h4>
+                  <p class="font-headline text-4xl font-black text-primary">
+                    295+ KM/H
+                  </p>
+                </div>
+                <div class="glass p-8 rounded-lg">
+                  <span
+                    class="material-symbols-outlined text-tertiary text-4xl mb-4"
+                    >timer</span
+                  >
+                  <h4 class="font-headline text-2xl font-bold italic mb-2">
+                    0-100 KM/H
+                  </h4>
+                  <p class="font-headline text-4xl font-black text-tertiary">
+                    3.0 SEC
+                  </p>
+                </div>
+                <div class="glass p-8 rounded-lg">
+                  <span
+                    class="material-symbols-outlined text-primary text-4xl mb-4"
+                    >bolt</span
+                  >
+                  <h4 class="font-headline text-2xl font-bold italic mb-2">
+                    Công Suất/Trọng Lượng
+                  </h4>
+                  <p class="font-headline text-4xl font-black text-primary">
+                    0.99 HP/KG
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="tab-content p-8 md:p-12">
+              <div class="grid md:grid-cols-2 gap-12">
+                <div>
+                  <h3
+                    class="font-headline text-3xl font-black italic mb-8 text-primary"
+                  >
+                    ĐỘNG CƠ
+                  </h3>
+                  <div class="space-y-4">
+                    <div class="spec-row py-4">
+                      <p
+                        class="font-label text-xs uppercase tracking-widest text-on-surface-variant mb-1"
+                      >
+                        Loại
+                      </p>
+                      <p class="font-headline text-xl font-bold">
+                        4-Cylinder Inline Crossplane
+                      </p>
+                    </div>
+                    <div class="spec-row py-4">
+                      <p
+                        class="font-label text-xs uppercase tracking-widest text-on-surface-variant mb-1"
+                      >
+                        Dung Tích
+                      </p>
+                      <p class="font-headline text-xl font-bold">998cc</p>
+                    </div>
+                    <div class="spec-row py-4">
+                      <p
+                        class="font-label text-xs uppercase tracking-widest text-on-surface-variant mb-1"
+                      >
+                        Công Suất Tối Đa
+                      </p>
+                      <p class="font-headline text-xl font-bold">
+                        200 HP @ 13,500 RPM
+                      </p>
+                    </div>
+                    <div class="spec-row py-4">
+                      <p
+                        class="font-label text-xs uppercase tracking-widest text-on-surface-variant mb-1"
+                      >
+                        Mô-men Xoắn Tối Đa
+                      </p>
+                      <p class="font-headline text-xl font-bold">
+                        112 Nm @ 11,500 RPM
+                      </p>
+                    </div>
+                    <div class="spec-row py-4">
+                      <p
+                        class="font-label text-xs uppercase tracking-widest text-on-surface-variant mb-1"
+                      >
+                        Tỷ Số Nén
+                      </p>
+                      <p class="font-headline text-xl font-bold">13.0:1</p>
+                    </div>
+                  </div>
+                </div>
+                <div>
+                  <h3
+                    class="font-headline text-3xl font-black italic mb-8 text-primary"
+                  >
+                    KHUNG XE &amp; KÍCH THƯỚC
+                  </h3>
+                  <div class="space-y-4">
+                    <div class="spec-row py-4">
+                      <p
+                        class="font-label text-xs uppercase tracking-widest text-on-surface-variant mb-1"
+                      >
+                        Loại Khung
+                      </p>
+                      <p class="font-headline text-xl font-bold">
+                        Aluminum Deltabox
+                      </p>
+                    </div>
+                    <div class="spec-row py-4">
+                      <p
+                        class="font-label text-xs uppercase tracking-widest text-on-surface-variant mb-1"
+                      >
+                        Chiều Dài Cơ Sở
+                      </p>
+                      <p class="font-headline text-xl font-bold">1,405 mm</p>
+                    </div>
+                    <div class="spec-row py-4">
+                      <p
+                        class="font-label text-xs uppercase tracking-widest text-on-surface-variant mb-1"
+                      >
+                        Độ Cao Yên
+                      </p>
+                      <p class="font-headline text-xl font-bold">855 mm</p>
+                    </div>
+                    <div class="spec-row py-4">
+                      <p
+                        class="font-label text-xs uppercase tracking-widest text-on-surface-variant mb-1"
+                      >
+                        Trọng Lượng Khô
+                      </p>
+                      <p class="font-headline text-xl font-bold">199 kg</p>
+                    </div>
+                    <div class="spec-row py-4">
+                      <p
+                        class="font-label text-xs uppercase tracking-widest text-on-surface-variant mb-1"
+                      >
+                        Dung Tích Nhiên Liệu
+                      </p>
+                      <p class="font-headline text-xl font-bold">17.0 L</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div
+                class="grid md:grid-cols-3 gap-8 mt-12 pt-12 border-t border-white/10"
+              >
+                <div class="glass p-8 rounded-lg">
+                  <span
+                    class="material-symbols-outlined text-primary text-4xl mb-4"
+                    >speed</span
+                  >
+                  <h4 class="font-headline text-2xl font-bold italic mb-2">
+                    Tốc Độ Tối Đa
+                  </h4>
+                  <p class="font-headline text-4xl font-black text-primary">
+                    299+ KM/H
+                  </p>
+                </div>
+                <div class="glass p-8 rounded-lg">
+                  <span
+                    class="material-symbols-outlined text-tertiary text-4xl mb-4"
+                    >timer</span
+                  >
+                  <h4 class="font-headline text-2xl font-bold italic mb-2">
+                    0-100 KM/H
+                  </h4>
+                  <p class="font-headline text-4xl font-black text-tertiary">
+                    3.0 SEC
+                  </p>
+                </div>
+                <div class="glass p-8 rounded-lg">
+                  <span
+                    class="material-symbols-outlined text-primary text-4xl mb-4"
+                    >bolt</span
+                  >
+                  <h4 class="font-headline text-2xl font-bold italic mb-2">
+                    Công Suất/Trọng Lượng
+                  </h4>
+                  <p class="font-headline text-4xl font-black text-primary">
+                    1.01 HP/KG
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="py-20 px-6 bg-surface-container">
+        <div class="container mx-auto">
+          <h2
+            class="font-headline text-4xl md:text-6xl font-black italic uppercase tracking-tighter mb-12 text-center"
+          >
+            HỆ THỐNG ĐIỆN TỬ
+          </h2>
+          <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="glass p-8 rounded-lg smooth hover:bg-white/5">
+              <div class="flex items-start justify-between mb-4">
+                <span class="material-symbols-outlined text-primary text-5xl"
+                  >sensors</span
+                >
+                <span
+                  class="font-label text-xs uppercase tracking-widest text-primary bg-primary/10 px-3 py-1 rounded-full"
+                  >Tiêu Chuẩn</span
+                >
+              </div>
+              <h3 class="font-headline text-2xl font-bold italic mb-3">
+                IMU 6 Trục
+              </h3>
+              <p class="text-on-surface-variant text-sm leading-relaxed">
+                Đơn vị đo quán tính theo dõi nghiêng, lăn và xoay để kiểm soát
+                lực kéo và ABS vào cua chính xác.
+              </p>
+            </div>
+            <div class="glass p-8 rounded-lg smooth hover:bg-white/5">
+              <div class="flex items-start justify-between mb-4">
+                <span class="material-symbols-outlined text-tertiary text-5xl"
+                  >settings_suggest</span
+                >
+                <span
+                  class="font-label text-xs uppercase tracking-widest text-primary bg-primary/10 px-3 py-1 rounded-full"
+                  >Tiêu Chuẩn</span
+                >
+              </div>
+              <h3 class="font-headline text-2xl font-bold italic mb-3">
+                Chế Độ Lái
+              </h3>
+              <p class="text-on-surface-variant text-sm leading-relaxed">
+                Nhiều chế độ: Mưa, Đường, Động, Đua và Pro tùy chỉnh cho trường
+                đua.
+              </p>
+            </div>
+            <div class="glass p-8 rounded-lg smooth hover:bg-white/5">
+              <div class="flex items-start justify-between mb-4">
+                <span class="material-symbols-outlined text-primary text-5xl"
+                  >speed</span
+                >
+                <span
+                  class="font-label text-xs uppercase tracking-widest text-primary bg-primary/10 px-3 py-1 rounded-full"
+                  >Tiêu Chuẩn</span
+                >
+              </div>
+              <h3 class="font-headline text-2xl font-bold italic mb-3">
+                Kiểm Soát Lực Kéo
+              </h3>
+              <p class="text-on-surface-variant text-sm leading-relaxed">
+                Hệ thống 9 mức, nhạy góc nghiêng, tích hợp kiểm soát nhấc đầu.
+              </p>
+            </div>
+            <div class="glass p-8 rounded-lg smooth hover:bg-white/5">
+              <div class="flex items-start justify-between mb-4">
+                <span class="material-symbols-outlined text-tertiary text-5xl"
+                  >emergency_home</span
+                >
+                <span
+                  class="font-label text-xs uppercase tracking-widest text-primary bg-primary/10 px-3 py-1 rounded-full"
+                  >Tiêu Chuẩn</span
+                >
+              </div>
+              <h3 class="font-headline text-2xl font-bold italic mb-3">
+                ABS Vào Cua
+              </h3>
+              <p class="text-on-surface-variant text-sm leading-relaxed">
+                ABS nhạy góc nghiêng, giữ lực phanh tối ưu trong cua mà không
+                mất ổn định.
+              </p>
+            </div>
+            <div class="glass p-8 rounded-lg smooth hover:bg-white/5">
+              <div class="flex items-start justify-between mb-4">
+                <span class="material-symbols-outlined text-primary text-5xl"
+                  >bolt</span
+                >
+                <span
+                  class="font-label text-xs uppercase tracking-widest text-tertiary bg-tertiary/10 px-3 py-1 rounded-full"
+                  >Tùy Chọn</span
+                >
+              </div>
+              <h3 class="font-headline text-2xl font-bold italic mb-3">
+                Chuyển Số Nhanh
+              </h3>
+              <p class="text-on-surface-variant text-sm leading-relaxed">
+                Chuyển số hai chiều không cần côn ở ga tối đa, tăng tốc liền
+                mạch.
+              </p>
+            </div>
+            <div class="glass p-8 rounded-lg smooth hover:bg-white/5">
+              <div class="flex items-start justify-between mb-4">
+                <span class="material-symbols-outlined text-tertiary text-5xl"
+                  >dashboard</span
+                >
+                <span
+                  class="font-label text-xs uppercase tracking-widest text-primary bg-primary/10 px-3 py-1 rounded-full"
+                  >Tiêu Chuẩn</span
+                >
+              </div>
+              <h3 class="font-headline text-2xl font-bold italic mb-3">
+                Màn Hình TFT
+              </h3>
+              <p class="text-on-surface-variant text-sm leading-relaxed">
+                Màn TFT 6,5" đầy màu, kết nối điện thoại, định vị và dữ liệu
+                thời gian thực.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section
+        class="relative py-20 px-6 overflow-hidden bg-surface-container-lowest"
+      >
+        <div class="absolute inset-0 opacity-30">
+          <div
+            class="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-primary/20 via-transparent to-transparent"
+          ></div>
+        </div>
+        <div class="container mx-auto relative z-10 text-center">
+          <h2
+            class="font-headline text-5xl md:text-7xl font-black italic uppercase tracking-tighter mb-8"
+          >
+            SẴN SÀNG <span class="text-primary">TÙY CHỈNH?</span>
+          </h2>
+          <p class="text-xl text-on-surface-variant max-w-2xl mx-auto mb-12">
+            Xây dựng cỗ máy mơ ước với bộ tùy chỉnh tiên tiến. Chọn màu sắc,
+            linh kiện và gói hiệu suất.
+          </p>
+          <button
+            class="bg-gradient-to-r from-primary-dim to-primary px-12 py-6 rounded-sm font-label font-bold uppercase tracking-widest text-on-primary-fixed scale-smooth hover:scale-105 active:scale-95 shadow-[0_0_30px_rgba(255,0,60,.3)] hover:shadow-[0_0_40px_rgba(255,0,60,.5)]"
+          >
+            Bắt Đầu Tùy Chỉnh
+          </button>
+        </div>
+      </section>
+    </main>
+    <footer
+      class="w-full py-12 px-8 border-t border-zinc-800/20 bg-surface flex flex-col md:flex-row justify-between items-center gap-6"
+    >
+      <div class="flex flex-col gap-2">
+        <div class="text-lg font-black">LIQUID VELOCITY</div>
+        <p class="font-body text-sm tracking-wide text-zinc-500 uppercase">
+          © 2024 LIQUID VELOCITY MOTORSPORTS. CHẾ TẠO CHO ADRENALINE.
+        </p>
+      </div>
+      <div class="flex gap-8">
+        <a
+          class="font-body text-sm tracking-wide text-zinc-500 hover:text-[#FF003C] smooth"
+          href="#"
+          >Chính Sách Bảo Mật</a
+        >
+        <a
+          class="font-body text-sm tracking-wide text-zinc-500 hover:text-[#FF003C] smooth"
+          href="#"
+          >Điều Khoản Dịch Vụ</a
+        >
+        <a
+          class="font-body text-sm tracking-wide text-zinc-500 hover:text-[#FF003C] smooth"
+          href="#"
+          >Cài Đặt Cookie</a
+        >
+        <a
+          class="font-body text-sm tracking-wide text-zinc-500 hover:text-[#FF003C] smooth"
+          href="#"
+          >Báo Chí Toàn Cầu</a
+        >
+      </div>
+    </footer>
+    <script>
+      function toggleMenu() {
+        const menu = document.querySelector(".mobile-menu");
+        const hamburger = document.querySelector(".hamburger");
+        menu.classList.toggle("open");
+        hamburger.classList.toggle("active");
+      }
+      function switchTab(index) {
+        const tabs = document.querySelectorAll(".tab-btn");
+        const contents = document.querySelectorAll(".tab-content");
+        tabs.forEach((tab, i) => {
+          if (i === index) {
+            tab.classList.add("active");
+            tab.classList.remove("text-zinc-400");
+          } else {
+            tab.classList.remove("active");
+            tab.classList.add("text-zinc-400");
+          }
+        });
+        contents.forEach((content, i) => {
+          if (i === index) {
+            content.classList.add("active");
+          } else {
+            content.classList.remove("active");
+          }
+        });
+      }
+    </script>
+  </body>
+</html>
